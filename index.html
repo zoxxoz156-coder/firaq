@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فِرَق الفصل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15171a);--card:light-dark(#fff,#1f2226);--ink:light-dark(#1b1d21,#eef0f2);--mute:light-dark(#6b6f76,#9aa0a8);--line:light-dark(#e3ded3,#30343a);--acc:#1f6f5c;--acc2:light-dark(#e7f2ee,#1c3530)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px;font-weight:700;background:var(--acc2);color:var(--ink)}
+button.pri{background:var(--acc);color:#fff}
+button.big{font-size:20px;padding:14px 28px;min-height:60px}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+input,select{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;font-size:16px}
+.hidden{display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding:20px max(4vw,14px) 40px}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.logo{font-size:30px;font-weight:800}
+.logo small{display:block;font-size:15px;font-weight:500;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:21px}
+.card p.h{margin:0 0 14px;color:var(--mute);font-size:15px}
+.note{font-size:14px;color:var(--mute)}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:14px}
+.tname{display:flex;gap:8px;align-items:center}
+.tname input{flex:1}
+.dot{width:24px;height:24px;border-radius:50%;flex:none}
+.opts label{display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer}
+.opts input,.launch input{min-height:auto;width:20px;height:20px}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper b{font-size:26px;width:40px;text-align:center}
+.launch{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:18px;padding:14px 18px}
+.launch label{display:flex;gap:8px;align-items:center}
+.warn{background:#fff4d6;color:#4a3500;border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:15px}
+.warn b{display:block;font-size:17px}
+/* شاشة العرض */
+#live{min-height:100vh;display:grid;grid-template-columns:minmax(280px,34%) minmax(0,1fr)}
+.qrside{background:var(--acc);color:#fff;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.qrside h1{margin:0;font-size:clamp(24px,3vw,40px);line-height:1.1}
+.qrbox{background:#fff;padding:14px;border-radius:22px;width:min(100%,52vh);aspect-ratio:1}
+.qrbox svg{width:100%;height:100%;display:block}
+.qrside .link{direction:ltr;font-size:13px;opacity:.85;word-break:break-all}
+.count{font-size:clamp(38px,4.5vw,64px);font-weight:800;line-height:1}
+.count small{font-size:19px;font-weight:500;opacity:.85}
+.closed .qrbox{opacity:.15}
+.board{padding:20px;display:flex;flex-direction:column;gap:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.hint{background:#fff4d6;color:#4a3500;border-radius:12px;padding:8px 14px;font-weight:700}
+.wait{border:2.5px dashed var(--line);border-radius:16px;padding:12px;min-height:90px;background:var(--card)}
+.wait h3{margin:0 0 8px;font-size:18px;display:flex;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1.5px solid var(--line);border-radius:99px;padding:4px 6px 4px 14px;font-weight:700;font-size:17px;min-height:42px;cursor:grab;user-select:none}
+.chip.sel{outline:3px solid #f5a623;background:#fff4d6;color:#1b1d21}
+.chip .x{background:none;min-height:30px;width:30px;padding:0;border-radius:50%;color:var(--mute);font-weight:500}
+.chip.new{animation:pop .6s}
+@keyframes pop{0%{transform:scale(.7);background:#30a46c66}100%{transform:none}}
+.lcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-content:start}
+.col{border-radius:16px;overflow:hidden;background:var(--card);border:2px solid var(--line);min-height:150px;cursor:pointer;transition:transform .15s}
+.col h3{margin:0;padding:10px 14px;font-size:19px;display:flex;justify-content:space-between}
+.col .chips{padding:10px}
+.col .chip{background:var(--card)}
+.target .col,.target .wait{border-color:#f5a623;border-style:solid}
+.col.over,.wait.over{transform:scale(1.02);box-shadow:0 0 0 4px #f5a62388}
+.empty{color:var(--mute);font-size:15px;padding:4px}
+/* الطالب */
+#stu{min-height:100vh;display:flex;flex-direction:column}
+.shead{padding:20px 18px 6px;text-align:center}
+.shead .cls{font-weight:800;font-size:22px}
+.sbody{flex:1;padding:8px 18px 30px;max-width:480px;width:100%;margin:0 auto}
+.joinf{display:flex;flex-direction:column;gap:12px;margin-top:30px}
+.joinf input{font-size:22px;min-height:60px;text-align:center}
+.center{text-align:center;padding:40px 10px}
+.spin{width:44px;height:44px;border:5px solid var(--line);border-top-color:var(--acc);border-radius:50%;margin:0 auto 16px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.teamcard{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;text-align:center;gap:8px;overflow:auto}
+.teamcard .you{font-size:20px;opacity:.9}
+.teamcard .tn{font-size:clamp(44px,13vw,80px);font-weight:800;line-height:1.05}
+.teamcard ul{list-style:none;padding:0;margin:14px 0;font-size:19px;line-height:1.9}
+.teamcard .chg{background:#ffffff33;color:inherit;margin-top:14px;font-weight:500}
+.banner{position:fixed;top:0;inset-inline:0;background:#e5484d;color:#fff;text-align:center;padding:8px;font-size:15px;z-index:9}
+.err{color:#e5484d;font-weight:700;min-height:1.5em;text-align:center}
+@media(max-width:820px){#live{grid-template-columns:minmax(0,1fr)}.qrbox{width:min(100%,70vw)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ تجهيز المعلم ============ -->
+<div id="setup" class="wrap hidden">
+  <header class="top">
+    <div class="logo">فِرَق الفصل<small>جهّز الفرق، اعرض الباركود، الطلاب يكتبون أسماءهم وأنت توزّعهم</small></div>
+    <div class="row">
+      <select id="clsSel" aria-label="اختر الفصل"></select>
+      <button id="newCls">+ فصل جديد</button>
+      <button id="delCls">حذف</button>
+    </div>
+  </header>
+
+  <div id="fileWarn" class="warn hidden"><b>الملف مفتوح من جهازك مباشرة</b>
+    جوالات الطلاب تحتاج رابط إنترنت. افتح <span dir="ltr">app.netlify.com/drop</span> واسحب هذا الملف إليه، ثم افتح التطبيق من الرابط الذي يعطيك إياه.</div>
+
+  <div id="delAsk" class="warn hidden"><b>حذف الفصل؟</b>سيُحذف الفصل وفرقه من هذا الجهاز.
+    <div class="row" style="margin-top:10px"><button id="delYes" class="pri" style="background:#c62f35">نعم، احذف</button><button id="delNo">تراجع</button></div></div>
+
+  <section class="card">
+    <h2>الفصل</h2>
+    <input id="clsName" style="width:100%" placeholder="اسم الفصل، مثل: ٣/أ علوم">
+  </section>
+
+  <section class="card">
+    <h2>الفرق</h2>
+    <p class="h">حدّد عدد الفرق وسمّها. الطلاب يدخلون بأسمائهم وأنت تحط كل واحد في الفريق اللي تبيه.</p>
+    <div class="stepper"><button id="tMinus" aria-label="أنقص">−</button><b id="tNum">4</b><button id="tPlus" aria-label="زد">+</button><span class="note">فرق</span></div>
+    <div class="teams" id="teamNames"></div>
+  </section>
+
+  <section class="card opts">
+    <h2>الخيارات</h2>
+    <label><input type="checkbox" id="oHide"> إخفاء الفرق عن الطلاب حتى أضغط «اكشف الفرق»</label>
+    <label><input type="checkbox" id="oMates"> يرى الطالب أسماء زملائه في الفريق</label>
+    <label><input type="checkbox" id="oAuto"> وزّع الطلاب تلقائياً عند دخولهم (أقدر أغيّر بعدها)</label>
+  </section>
+
+  <div class="launch">
+    <label><input type="checkbox" id="oFresh" checked> حصة جديدة (امسح طلاب الحصة السابقة)</label>
+    <button id="go" class="pri big">افتح الباركود ←</button>
+  </div>
+</div>
+
+<!-- ============ شاشة العرض ============ -->
+<div id="live" class="hidden">
+  <div class="qrside" id="qrside">
+    <h1 id="lTitle"></h1>
+    <div id="lStatus"></div>
+    <div class="qrbox" id="qr"></div>
+    <div class="link" id="lLink"></div>
+    <div class="count"><span id="lCount">0</span><small> طالب انضم</small></div>
+  </div>
+  <div class="board" id="board">
+    <div class="bar">
+      <button id="reveal" class="pri">👁 اكشف الفرق</button>
+      <button id="fill">🔀 وزّع المنتظرين عشوائياً</button>
+      <button id="toggleOpen">إيقاف الانضمام</button>
+      <button id="full">ملء الشاشة</button>
+      <button id="back">→ رجوع للتجهيز</button>
+    </div>
+    <div class="note" id="net">جارٍ تجهيز الاتصال…</div>
+    <div class="hint hidden" id="hint"></div>
+    <div class="wait" data-team="">
+      <h3><span>بانتظار التوزيع</span><span id="wCount">0</span></h3>
+      <div class="chips" id="waitChips"></div>
+    </div>
+    <div class="lcols" id="lcols"></div>
+  </div>
+</div>
+
+<!-- ============ جوال الطالب ============ -->
+<div id="stu" class="hidden">
+  <div id="sBanner" class="banner hidden">انقطع الاتصال… نحاول مرة أخرى</div>
+  <div class="shead"><div class="cls" id="sCls">فِرَق الفصل</div></div>
+  <div class="sbody" id="sBody"><div class="center"><div class="spin"></div>جارٍ الاتصال بشاشة المعلم…</div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAL = [['الأحمر','#e5484d','#fff'],['الأزرق','#3e63dd','#fff'],['الأخضر','#2b9a66','#fff'],['البرتقالي','#f76b15','#fff'],['البنفسجي','#8e4ec6','#fff'],['الفيروزي','#0d9b8a','#fff'],['الوردي','#d6409f','#fff'],['الذهبي','#ffc53d','#2a1f00']];
+const rid = n => { const a='abcdefghjkmnpqrstuvwxyz23456789'; let s=''; for (const x of crypto.getRandomValues(new Uint8Array(n))) s+=a[x%a.length]; return s; };
+const ls = { get(k){ try{return localStorage.getItem(k)}catch(e){return null} }, set(k,v){ try{localStorage.setItem(k,v)}catch(e){} } };
+const joinId = new URLSearchParams(location.search).get('join');
+
+if (joinId) student(joinId); else teacher();
+
+/* =================== المعلم =================== */
+function teacher(){
+  const KEY='firaq_v2';
+  const defTeams = n => PAL.slice(0,n).map((p,i)=>({name:'الفريق '+p[0], c:i}));
+  const mkClass = name => ({id:rid(6), name, students:[], teams:defTeams(4), hide:true, mates:true, auto:false, revealed:false, open:true});
+  let S; try{ S=JSON.parse(ls.get(KEY)); }catch(e){}
+  if(!S || !Array.isArray(S.classes)) S={peerId:'firaq-'+rid(10), cur:null, classes:[]};
+  if(!S.classes.length){ const c=mkClass('٣/أ — علوم'); S.classes.push(c); S.cur=c.id; }
+  const save=()=>ls.set(KEY, JSON.stringify(S));
+  const C=()=>S.classes.find(c=>c.id===S.cur) || S.classes[0];
+  const baseUrl = location.href.split('?')[0].split('#')[0];
+  const joinUrl = () => baseUrl + '?join=' + encodeURIComponent(S.peerId);
+  if(!/^https?:$/.test(location.protocol)) $('#fileWarn').classList.remove('hidden');
+
+  const smallest = c => { const cnt=c.teams.map(()=>0); c.students.forEach(s=>{ if(s.team!=null && cnt[s.team]!=null) cnt[s.team]++; });
+    const m=Math.min(...cnt); const o=cnt.map((v,i)=>v===m?i:-1).filter(i=>i>=0); return o[Math.floor(Math.random()*o.length)]; };
+
+  /* ---- التجهيز ---- */
+  function renderClassSel(){ $('#clsSel').innerHTML=S.classes.map(c=>`<option value="${esc(c.id)}" ${c.id===S.cur?'selected':''}>${esc(c.name||'بدون اسم')}</option>`).join(''); }
+  function loadForm(){ const c=C(); S.cur=c.id; $('#clsName').value=c.name;
+    $('#oHide').checked=c.hide; $('#oMates').checked=c.mates; $('#oAuto').checked=c.auto; renderClassSel(); renderTeams(); }
+  function renderTeams(){ const c=C(); $('#tNum').textContent=c.teams.length;
+    $('#teamNames').innerHTML=c.teams.map((t,i)=>`<div class="tname"><span class="dot" style="background:${PAL[t.c][1]}"></span><input data-t="${i}" value="${esc(t.name)}" aria-label="اسم الفريق"></div>`).join(''); }
+  $('#clsName').addEventListener('input',e=>{ C().name=e.target.value.slice(0,60); save(); renderClassSel(); });
+  $('#teamNames').addEventListener('input',e=>{ const i=e.target.dataset.t; if(i==null) return; C().teams[i].name=e.target.value.slice(0,40); save(); });
+  $('#tPlus').onclick=()=>{ const c=C(); if(c.teams.length>=PAL.length) return; const used=new Set(c.teams.map(t=>t.c)); const ci=PAL.findIndex((p,i)=>!used.has(i)); c.teams.push({name:'الفريق '+PAL[ci][0], c:ci}); save(); renderTeams(); };
+  $('#tMinus').onclick=()=>{ const c=C(); if(c.teams.length<=2) return; const gone=c.teams.length-1; c.teams.pop(); c.students.forEach(s=>{ if(s.team===gone) s.team=null; }); save(); renderTeams(); };
+  [['Hide','hide'],['Mates','mates'],['Auto','auto']].forEach(([k,f])=>$('#o'+k).onchange=e=>{ C()[f]=e.target.checked; save(); });
+  $('#clsSel').onchange=e=>{ S.cur=e.target.value; save(); loadForm(); };
+  $('#newCls').onclick=()=>{ const c=mkClass('فصل جديد'); S.classes.push(c); S.cur=c.id; save(); loadForm(); $('#clsName').select(); };
+  $('#delCls').onclick=()=>$('#delAsk').classList.remove('hidden');
+  $('#delNo').onclick=()=>$('#delAsk').classList.add('hidden');
+  $('#delYes').onclick=()=>{ S.classes=S.classes.filter(c=>c.id!==S.cur); if(!S.classes.length) S.classes.push(mkClass('فصل جديد')); S.cur=S.classes[0].id; save(); $('#delAsk').classList.add('hidden'); loadForm(); };
+  $('#go').onclick=()=>{ const c=C(); if($('#oFresh').checked){ c.students=[]; c.revealed=false; } c.open=true; save(); showLive(); };
+
+  /* ---- شاشة العرض ---- */
+  let selId=null, fresh=new Set();
+  function showLive(){ $('#setup').classList.add('hidden'); $('#live').classList.remove('hidden'); startPeer();
+    const q=qrcode(0,'M'); q.addData(joinUrl()); q.make(); $('#qr').innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true});
+    $('#lLink').textContent=joinUrl(); sync(); }
+  const chip = s => `<span class="chip${s.id===selId?' sel':''}${fresh.has(s.id)?' new':''}" draggable="true" data-id="${esc(s.id)}">${esc(s.name)}<button class="x" data-del="${esc(s.id)}" aria-label="حذف ${esc(s.name)}" title="حذف">×</button></span>`;
+  function renderLive(){ if($('#live').classList.contains('hidden')) return; const c=C();
+    $('#lTitle').textContent=c.name||'فِرَق الفصل';
+    $('#lCount').textContent=c.students.length;
+    $('#qrside').classList.toggle('closed',!c.open);
+    $('#lStatus').textContent = c.open ? 'امسح الباركود بكاميرا الجوال واكتب اسمك' : 'الانضمام متوقف';
+    $('#toggleOpen').textContent = c.open ? 'إيقاف الانضمام' : 'فتح الانضمام';
+    $('#reveal').textContent = !c.hide ? 'الفرق ظاهرة للطلاب' : c.revealed ? '🙈 إخفاء الفرق' : '👁 اكشف الفرق';
+    $('#reveal').disabled = !c.hide;
+    const wait=c.students.filter(s=>s.team==null);
+    $('#wCount').textContent=wait.length; $('#fill').disabled=!wait.length;
+    $('#waitChips').innerHTML = wait.map(chip).join('') || `<span class="empty">${c.students.length?'كل الطلاب موزّعين ✓':'الطلاب يظهرون هنا أول ما يدخلون'}</span>`;
+    $('#lcols').innerHTML = c.teams.map((t,i)=>{ const m=c.students.filter(s=>s.team===i);
+      return `<div class="col" data-team="${i}"><h3 style="background:${PAL[t.c][1]};color:${PAL[t.c][2]}"><span>${esc(t.name)}</span><span>${m.length}</span></h3><div class="chips">${m.map(chip).join('')||'<span class="empty">اضغط على طالب ثم على هذا الفريق</span>'}</div></div>`; }).join('');
+    const sel=c.students.find(s=>s.id===selId);
+    $('#board').classList.toggle('target',!!sel);
+    $('#hint').classList.toggle('hidden',!sel);
+    if(sel) $('#hint').textContent=`اخترت «${sel.name}» — اضغط على الفريق اللي تبيه له`;
+    fresh.clear(); }
+  function moveTo(id,team){ const s=C().students.find(x=>x.id===id); if(!s) return; s.team = team===''||team==null ? null : +team; selId=null; save(); sync(); }
+  const board=$('#board');
+  board.addEventListener('click',e=>{
+    const del=e.target.closest('[data-del]');
+    if(del){ const c=C(); c.students=c.students.filter(s=>s.id!==del.dataset.del); if(selId===del.dataset.del) selId=null; save(); sync(); return; }
+    const ch=e.target.closest('.chip');
+    if(ch){ selId = selId===ch.dataset.id ? null : ch.dataset.id; renderLive(); return; }
+    const box=e.target.closest('[data-team]');
+    if(box && selId){ moveTo(selId, box.dataset.team); }
+  });
+  let dragId=null;
+  board.addEventListener('dragstart',e=>{ const ch=e.target.closest('.chip'); if(!ch) return; dragId=ch.dataset.id; try{ e.dataTransfer.setData('text/plain',dragId); }catch(x){} });
+  board.addEventListener('dragover',e=>{ const box=e.target.closest('[data-team]'); if(box&&dragId){ e.preventDefault(); board.querySelectorAll('.over').forEach(x=>x!==box&&x.classList.remove('over')); box.classList.add('over'); } });
+  board.addEventListener('dragleave',e=>{ const box=e.target.closest('[data-team]'); if(box && !box.contains(e.relatedTarget)) box.classList.remove('over'); });
+  board.addEventListener('drop',e=>{ const box=e.target.closest('[data-team]'); if(box&&dragId){ e.preventDefault(); moveTo(dragId, box.dataset.team); } dragId=null; });
+  board.addEventListener('dragend',()=>{ dragId=null; board.querySelectorAll('.over').forEach(x=>x.classList.remove('over')); });
+  $('#reveal').onclick=()=>{ const c=C(); c.revealed=!c.revealed; save(); sync(); };
+  $('#toggleOpen').onclick=()=>{ const c=C(); c.open=!c.open; save(); sync(); };
+  $('#fill').onclick=()=>{ const c=C(); const w=c.students.filter(s=>s.team==null).sort(()=>Math.random()-.5); w.forEach(s=>s.team=smallest(c)); selId=null; save(); sync(); };
+  $('#full').onclick=()=>{ try{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); }catch(e){} };
+  $('#back').onclick=()=>{ $('#live').classList.add('hidden'); $('#setup').classList.remove('hidden'); loadForm(); };
+
+  /* ---- الاتصال ---- */
+  let peer=null, tries=0; const conns=new Map();
+  const net=t=>$('#net').textContent=t;
+  function startPeer(){ if(peer && !peer.destroyed) return;
+    if(typeof Peer!=='function'){ net('تعذّر تحميل مكتبة الاتصال'); return; }
+    peer=new Peer(S.peerId,{debug:0});
+    peer.on('open',()=>{ tries=0; net('الاتصال جاهز ✓ — اضغط على اسم طالب ثم على فريق، أو اسحبه إليه'); });
+    peer.on('connection',conn=>{
+      conn.on('data',d=>handle(conn,d));
+      conn.on('close',()=>{ if(conn._sid && conns.get(conn._sid)===conn) conns.delete(conn._sid); });
+    });
+    peer.on('disconnected',()=>{ net('انقطع الاتصال بالخادم… إعادة المحاولة'); setTimeout(()=>{ try{ if(!peer.destroyed) peer.reconnect(); }catch(e){} },2000); });
+    peer.on('error',err=>{
+      if(err.type==='unavailable-id'){ peer.destroy(); peer=null; tries++;
+        if(tries>4){ S.peerId='firaq-'+rid(10); save(); tries=0; showLive(); return; }
+        net('الصفحة ربما مفتوحة في تبويب آخر… محاولة '+tries); setTimeout(startPeer,3000); }
+      else if(['network','server-error','socket-error'].includes(err.type)) net('لا يوجد اتصال بالإنترنت — تحقّق من الشبكة');
+    });
+  }
+  function msgFor(sid){ const c=C(); const st=c.students.find(s=>s.sid===sid);
+    if(!st) return {t:'join', cls:c.name, open:c.open};
+    const t=st.team!=null?c.teams[st.team]:null; const vis=!!t && (!c.hide||c.revealed);
+    return {t:'me', cls:c.name, name:st.name, vis, team: vis?{name:t.name,bg:PAL[t.c][1],ink:PAL[t.c][2]}:null,
+      mates: vis&&c.mates ? c.students.filter(x=>x!==st&&x.team===st.team).map(x=>x.name):[] }; }
+  function send(conn,m){ try{ if(conn.open) conn.send(m); }catch(e){} }
+  function sync(){ renderLive(); for(const [sid,conn] of conns) send(conn,msgFor(sid)); }
+  function handle(conn,d){ if(!d||typeof d!=='object') return; const c=C();
+    if(d.t==='hello' && typeof d.sid==='string' && d.sid.length<=40){ conn._sid=d.sid; conns.set(d.sid,conn); send(conn,msgFor(d.sid)); return; }
+    const sid=conn._sid; if(!sid) return;
+    if(d.t==='name' && typeof d.name==='string'){
+      if(!c.open){ send(conn,{t:'err',msg:'الانضمام متوقف الآن'}); return; }
+      const name=d.name.replace(/\s+/g,' ').trim().slice(0,40);
+      if(name.length<2){ send(conn,{t:'err',msg:'اكتب اسمك'}); return; }
+      if(c.students.some(s=>s.sid!==sid && s.name===name)){ send(conn,{t:'err',msg:'هذا الاسم مستخدم، أضف اسم العائلة'}); return; }
+      let s=c.students.find(x=>x.sid===sid);
+      if(s) s.name=name; else { s={id:rid(8), sid, name, team:c.auto?smallest(c):null}; c.students.push(s); fresh.add(s.id); }
+      save(); sync(); return; }
+    if(d.t==='leave'){ c.students=c.students.filter(s=>s.sid!==sid); save(); sync(); }
+  }
+  loadForm(); $('#setup').classList.remove('hidden');
+}
+
+/* =================== الطالب =================== */
+function student(host){
+  $('#stu').classList.remove('hidden');
+  let sid=ls.get('firaq_sid'); if(!sid){ sid='s'+rid(14); ls.set('firaq_sid',sid); }
+  let peer=null, conn=null, last=null, err='', draft=ls.get('firaq_name')||'', retry;
+  const body=$('#sBody');
+  const banner=on=>$('#sBanner').classList.toggle('hidden',!on);
+  function connect(){ clearTimeout(retry);
+    if(typeof Peer!=='function'){ body.innerHTML='<div class="center">تعذّر تحميل الصفحة، أعد المحاولة.</div>'; return; }
+    peer=new Peer({debug:0});
+    peer.on('open',()=>openConn());
+    peer.on('error',e=>{ if(e.type==='peer-unavailable'){ if(!last) body.innerHTML='<div class="center"><div class="spin"></div>شاشة المعلم غير مفتوحة الآن…<br>انتظر قليلاً</div>'; banner(!!last); retry=setTimeout(openConn,3000); }
+      else { banner(true); retry=setTimeout(()=>{ try{peer.destroy()}catch(x){} connect(); },3000); } });
+    peer.on('disconnected',()=>{ setTimeout(()=>{ try{ if(!peer.destroyed) peer.reconnect(); }catch(x){} },2000); });
+  }
+  function openConn(){ if(!peer||peer.destroyed||!peer.id) return;
+    conn=peer.connect(host,{reliable:true});
+    conn.on('open',()=>{ banner(false); conn.send({t:'hello',sid}); });
+    conn.on('data',m=>{ if(m&&typeof m==='object'){ if(m.t==='err'){ err=String(m.msg||''); showErr(); } else { err=''; last=m; render(); } } });
+    conn.on('close',()=>{ banner(true); retry=setTimeout(openConn,2500); });
+  }
+  const sendM=m=>{ try{ conn&&conn.open&&conn.send(m); }catch(e){} };
+  const showErr=()=>{ const e=$('#serr'); if(e) e.textContent=err; const b=$('#sgo'); if(b) b.disabled=false; };
+  function render(){ const m=last; if(!m) return;
+    $('#sCls').textContent=m.cls||'فِرَق الفصل';
+    document.body.style.background=''; document.body.style.color='';
+    if(m.t==='me'){
+      if(m.vis && m.team){ document.body.style.background=m.team.bg; document.body.style.color=m.team.ink;
+        body.innerHTML=`<div class="teamcard" style="background:${esc(m.team.bg)};color:${esc(m.team.ink)}"><div class="you">${esc(m.name)}، فريقك هو</div><div class="tn">${esc(m.team.name)}</div>${m.mates.length?`<div class="you">زملاؤك في الفريق</div><ul>${m.mates.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}</div>`;
+      } else {
+        body.innerHTML=`<div class="center"><div class="spin"></div><div style="font-size:24px;font-weight:800">أهلاً ${esc(m.name)} ✓</div><p>دخلت بنجاح. انتظر حتى يوزّعك المعلم على فريق…</p><button id="chg">عدّل اسمي</button></div>`;
+        $('#chg').onclick=()=>{ draft=m.name; sendM({t:'leave'}); };
+      }
+      return;
+    }
+    if(!m.open){ body.innerHTML='<div class="center"><div style="font-size:22px;font-weight:800">الانضمام متوقف الآن</div><p>انتظر حتى يفتحه المعلم.</p></div>'; return; }
+    body.innerHTML=`<form class="joinf" id="jf"><label for="nm" style="text-align:center;font-size:22px;font-weight:800">اكتب اسمك</label>
+      <input id="nm" maxlength="40" autocomplete="name" placeholder="الاسم الأول واسم العائلة" value="${esc(draft)}">
+      <div class="err" id="serr">${esc(err)}</div>
+      <button class="pri big" id="sgo">دخول</button></form>`;
+    const nm=$('#nm'); nm.oninput=()=>{ draft=nm.value; };
+    $('#jf').onsubmit=e=>{ e.preventDefault(); const v=nm.value.trim(); if(v.length<2){ err='اكتب اسمك'; showErr(); return; } ls.set('firaq_name',v); $('#sgo').disabled=true; sendM({t:'name',name:v}); };
+  }
+  connect();
+}
+}
+</script>
+</body>
+</html>
