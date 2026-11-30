@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>فِرَق الفصل</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://0.peerjs.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15171a);--card:light-dark(#fff,#1f2226);--ink:light-dark(#1b1d21,#eef0f2);--mute:light-dark(#6b6f76,#9aa0a8);--line:light-dark(#e3ded3,#30343a);--acc:#1f6f5c;--acc2:light-dark(#e7f2ee,#1c3530)}
 *{box-sizing:border-box;min-width:0}
@@ -167,8 +169,8 @@ header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-conte
   <div class="sbody" id="sBody"><div class="center"><div class="spin"></div>جارٍ الاتصال بشاشة المعلم…</div></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -307,25 +309,36 @@ function teacher(){
 function student(host){
   $('#stu').classList.remove('hidden');
   let sid=ls.get('firaq_sid'); if(!sid){ sid='s'+rid(14); ls.set('firaq_sid',sid); }
-  let peer=null, conn=null, last=null, err='', draft=ls.get('firaq_name')||'', retry;
+  let peer=null, conn=null, last=null, err='', draft=ls.get('firaq_name')||'', retry, pending=null, ready=false;
   const body=$('#sBody');
   const banner=on=>$('#sBanner').classList.toggle('hidden',!on);
+  const known = ls.get('firaq_host')===host;   // دخل من قبل في هذه الحصة
   function connect(){ clearTimeout(retry);
-    if(typeof Peer!=='function'){ body.innerHTML='<div class="center">تعذّر تحميل الصفحة، أعد المحاولة.</div>'; return; }
+    if(typeof Peer!=='function'){ setTimeout(connect,500); return; }
     peer=new Peer({debug:0});
     peer.on('open',()=>openConn());
-    peer.on('error',e=>{ if(e.type==='peer-unavailable'){ if(!last) body.innerHTML='<div class="center"><div class="spin"></div>شاشة المعلم غير مفتوحة الآن…<br>انتظر قليلاً</div>'; banner(!!last); retry=setTimeout(openConn,3000); }
-      else { banner(true); retry=setTimeout(()=>{ try{peer.destroy()}catch(x){} connect(); },3000); } });
-    peer.on('disconnected',()=>{ setTimeout(()=>{ try{ if(!peer.destroyed) peer.reconnect(); }catch(x){} },2000); });
+    peer.on('error',e=>{ if(e.type==='peer-unavailable'){ banner(!!last); retry=setTimeout(openConn,1500); }
+      else { banner(true); retry=setTimeout(()=>{ try{peer.destroy()}catch(x){} connect(); },2000); } });
+    peer.on('disconnected',()=>{ setTimeout(()=>{ try{ if(!peer.destroyed) peer.reconnect(); }catch(x){} },1000); });
   }
   function openConn(){ if(!peer||peer.destroyed||!peer.id) return;
-    conn=peer.connect(host,{reliable:true});
-    conn.on('open',()=>{ banner(false); conn.send({t:'hello',sid}); });
-    conn.on('data',m=>{ if(m&&typeof m==='object'){ if(m.t==='err'){ err=String(m.msg||''); showErr(); } else { err=''; last=m; render(); } } });
-    conn.on('close',()=>{ banner(true); retry=setTimeout(openConn,2500); });
+    conn=peer.connect(host,{reliable:true,serialization:'json'});
+    conn.on('open',()=>{ ready=true; banner(false); conn.send({t:'hello',sid}); if(pending){ conn.send(pending); } });
+    conn.on('data',m=>{ if(m&&typeof m==='object'){ if(m.t==='err'){ err=String(m.msg||''); pending=null; showErr(); } else { if(m.t==='me'){ pending=null; ls.set('firaq_host',host); } err=''; last=m; if(!(m.t==='join'&&pending)) render(); } } });
+    conn.on('close',()=>{ ready=false; banner(true); retry=setTimeout(openConn,1500); });
   }
   const sendM=m=>{ try{ conn&&conn.open&&conn.send(m); }catch(e){} };
-  const showErr=()=>{ const e=$('#serr'); if(e) e.textContent=err; const b=$('#sgo'); if(b) b.disabled=false; };
+  const showErr=()=>{ const e=$('#serr'); if(e) e.textContent=err; const b=$('#sgo'); if(b){ b.disabled=false; b.textContent='دخول'; } };
+  function form(){
+    body.innerHTML=`<form class="joinf" id="jf"><label for="nm" style="text-align:center;font-size:22px;font-weight:800">اكتب اسمك</label>
+      <input id="nm" maxlength="40" autocomplete="name" placeholder="الاسم الأول واسم العائلة" value="${esc(draft)}">
+      <div class="err" id="serr">${esc(err)}</div>
+      <button class="pri big" id="sgo">دخول</button></form>`;
+    const nm=$('#nm'); nm.oninput=()=>{ draft=nm.value; };
+    $('#jf').onsubmit=e=>{ e.preventDefault(); const v=nm.value.trim(); if(v.length<2){ err='اكتب اسمك'; showErr(); return; }
+      ls.set('firaq_name',v); const b=$('#sgo'); b.disabled=true; b.textContent= ready?'جارٍ الدخول…':'جارٍ الاتصال بشاشة المعلم…';
+      pending={t:'name',name:v}; if(ready) sendM(pending); };
+  }
   function render(){ const m=last; if(!m) return;
     $('#sCls').textContent=m.cls||'فِرَق الفصل';
     document.body.style.background=''; document.body.style.color='';
@@ -339,13 +352,9 @@ function student(host){
       return;
     }
     if(!m.open){ body.innerHTML='<div class="center"><div style="font-size:22px;font-weight:800">الانضمام متوقف الآن</div><p>انتظر حتى يفتحه المعلم.</p></div>'; return; }
-    body.innerHTML=`<form class="joinf" id="jf"><label for="nm" style="text-align:center;font-size:22px;font-weight:800">اكتب اسمك</label>
-      <input id="nm" maxlength="40" autocomplete="name" placeholder="الاسم الأول واسم العائلة" value="${esc(draft)}">
-      <div class="err" id="serr">${esc(err)}</div>
-      <button class="pri big" id="sgo">دخول</button></form>`;
-    const nm=$('#nm'); nm.oninput=()=>{ draft=nm.value; };
-    $('#jf').onsubmit=e=>{ e.preventDefault(); const v=nm.value.trim(); if(v.length<2){ err='اكتب اسمك'; showErr(); return; } ls.set('firaq_name',v); $('#sgo').disabled=true; sendM({t:'name',name:v}); };
+    if(!$('#jf')) form();
   }
+  if(!known) form();   // النموذج يظهر فوراً والاتصال يكمل بالخلفية
   connect();
 }
 }
