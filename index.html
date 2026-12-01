@@ -141,6 +141,13 @@ header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-conte
 .unit label{display:flex;gap:10px;align-items:center;padding:5px 0;font-size:16px;cursor:pointer}
 .unit input{width:20px;height:20px;min-height:auto}
 .ov select{background:#1f232b;color:#fff;border-color:#3a3f49}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:12px 0}
+.mode{background:#1f232b;border:2px solid #3a3f49;border-radius:16px;padding:12px 14px;text-align:start;color:#fff;display:flex;flex-direction:column;gap:4px;min-height:auto;cursor:pointer}
+.mode b{font-size:18px}.mode small{opacity:.7;font-size:13px;line-height:1.5}
+.mode.on{border-color:#ff6b4a;background:#3a2520;box-shadow:0 0 0 3px #ff6b4a55}
+.cand{font-size:clamp(26px,3.6vw,54px);font-weight:700;text-align:center;background:#2a2e36;border-radius:18px;padding:14px 24px;margin:0 auto 3vh;max-width:1100px;border:3px dashed #ffc53d}
+.gold{background:#ffc53d;color:#1a1c2e;border-radius:99px;padding:4px 14px;font-weight:700}
+.opt.hid{opacity:.15}
 .qtext{font-size:clamp(28px,4vw,60px);font-weight:700;text-align:center;margin:3vh auto;line-height:1.4;max-width:1300px}
 .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .opt{border-radius:18px;display:flex;align-items:center;gap:16px;padding:18px 22px;font-size:clamp(22px,2.7vw,40px);font-weight:700;color:#fff;min-height:12vh;transition:opacity .3s,transform .3s}
@@ -165,7 +172,7 @@ header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-conte
 .sq .qt{font-size:21px;font-weight:700;text-align:center;line-height:1.5}
 .qbtn{color:#fff;font-size:20px;min-height:64px;border-radius:16px;text-align:start;display:flex;gap:12px;align-items:center}
 .qbtn b{background:#0003;border-radius:10px;min-width:36px;text-align:center}
-.qbtn:disabled{opacity:.35}.qbtn.mine{opacity:1;box-shadow:0 0 0 4px #ffc53d}
+.qbtn:disabled{opacity:.35}.qbtn.hid{opacity:.15}.scand{font-size:20px;font-weight:700;text-align:center;border:2px dashed #ffc53d;border-radius:14px;padding:10px;margin:6px 0}.qbtn.mine{opacity:1;box-shadow:0 0 0 4px #ffc53d}
 .tstrip{border-radius:14px;padding:8px 14px;display:flex;justify-content:space-between;font-weight:700}
 .verdict{font-size:30px;font-weight:700;text-align:center}
 @media(max-width:820px){#live{grid-template-columns:minmax(0,1fr)}.qrbox{width:min(100%,70vw)}}
@@ -437,7 +444,21 @@ function teacher(){
 
   /* ---- مسابقة لغتي ---- */
   let Q=null, qTimer=null;
-  let qn=+(ls.get('firaq_qn')||10), qs=+(ls.get('firaq_qs')||20);
+  let qn=+(ls.get('firaq_qn')||10), qs=+(ls.get('firaq_qs')||20), qm=ls.get('firaq_qm')||'mcq';
+  const MODES=[
+    ['mcq','🔤','اختيار من متعدد','٤ خيارات، نقاط الفريق = نسبة إجاباته الصحيحة × ١٠'],
+    ['tf','✅','صح أو خطأ','تظهر إجابة مقترحة والطالب يحكم: صح أو خطأ'],
+    ['two','⚖️','أيهما الصحيح؟','خياران فقط: الصحيح وواحد خاطئ'],
+    ['speed','⚡','سباق السرعة','الإجابة الصحيحة الأسرع تجيب نقاط أكثر (٥ إلى ١٥)'],
+    ['risk','🎲','المخاطرة','الصح +١٠ والخطأ −٥، فكّر قبل ما تجاوب'],
+    ['survival','🛡️','البقاء للأقوى','اللي يخطئ أو ما يجاوب يطلع من اللعبة، والفريق يكسب على الصامدين'],
+    ['gold','⭐','الكنز الذهبي','بعض الأسئلة ذهبية ونقاطها ×٣'],
+    ['buzzer','🔔','أول فريق','أول طالب يجاوب صح يكسب لفريقه ١٥ نقطة وينتهي السؤال'],
+    ['reveal','👁️','الخيارات المتدرجة','الخيارات تظهر وحدة وحدة، وكل ما جاوبت أبدري نقاطك أعلى'],
+    ['mix','🎰','عجلة المفاجآت','كل سؤال بطريقة مختلفة عشوائياً مع أسئلة ذهبية']];
+  const modeOf=k=>MODES.find(m=>m[0]===k)||MODES[0];
+  const outSet=()=>Q&&Q.out?Q.out:new Set();
+  const answerPool=()=>livePool().filter(x=>!outSet().has(x.sid));
   const livePool=()=>C().students.filter(x=>x.sid&&x.team!=null&&conns.has(x.sid));
   $('#quizBtn').onclick=()=>{ if(!Q||Q.phase==='end') Q={phase:'setup'}; openOv('quiz'); };
   function drawQuiz(){ const c=C();
@@ -445,7 +466,9 @@ function teacher(){
       const c=C();
       ov.innerHTML=`<div class="ovtop"><div class="ovh">🏆 مسابقة ${esc(subjName(c.subj))}</div><button data-a="close">✕ إغلاق</button></div>
       <p style="margin:0;opacity:.8">الصف الثاني المتوسط · الفصل الدراسي ${c.term===1?'الأول':'الثاني'} · تقدر تعدّل الدروس هنا</p>
-      <div class="units" style="margin:14px 0">${treeHTML()}</div>
+      <h3 style="margin:14px 0 0">طريقة الأسئلة</h3>
+      <div class="modes">${MODES.map(([k,i,n,d])=>`<button type="button" class="mode${k===qm?' on':''}" data-a="mode" data-m="${k}"><b>${i} ${n}</b><small>${d}</small></button>`).join('')}</div>
+      <details style="margin:6px 0 10px"><summary style="cursor:pointer;font-weight:700">الدروس (${nSel()} مختار)</summary><div class="units" style="margin:10px 0">${treeHTML()}</div></details>
       <div class="row" style="gap:16px">
         <label>عدد الأسئلة <select id="qn">${[5,10,15,20,30].map(v=>`<option ${v===qn?'selected':''}>${v}</option>`).join('')}</select></label>
         <label>وقت السؤال <select id="qs">${[10,15,20,30,45,60].map(v=>`<option value="${v}" ${v===qs?'selected':''}>${v} ثانية</option>`).join('')}</select></label>
@@ -453,38 +476,62 @@ function teacher(){
         <span class="tag">${livePool().length} طالب جاهز</span>
         <button class="pri big" data-a="start" ${avail()?'':'disabled'}>ابدأ المسابقة ←</button>
       </div>
-      <p style="opacity:.7;font-size:15px">كل طالب يجاوب من جواله. نقاط الفريق في كل سؤال = نسبة إجابات أعضائه الصحيحة × 10، فالفرق تتنافس بعدل حتى لو اختلف عددها. اضغط Enter للتنقل بين الأسئلة.</p>`;
+      <p style="opacity:.7;font-size:15px">${modeOf(qm)[1]} ${modeOf(qm)[2]}: ${modeOf(qm)[3]}. النقاط تُحسب كنسبة من أعضاء الفريق، فالفرق تتنافس بعدل حتى لو اختلف عددها. اضغط Enter للتنقل بين الأسئلة.</p>`;
       return; }
     if(Q.phase==='end'||!Q.list[Q.i]){ OV='res'; drawRes(); return; }
     const it=Q.list[Q.i], rev=Q.phase==='r', left=Math.max(0,Q.end-Date.now()), secs=Math.ceil(left/1000);
-    const counts=[0,0,0,0]; Object.values(Q.ans).forEach(v=>counts[v]++);
-    ov.innerHTML=`<div class="ovtop"><span class="tag">سؤال ${Q.i+1} من ${Q.list.length} · ${esc(it.l)}</span>
+    const counts=[0,0,0,0]; Object.values(Q.ans).forEach(v=>counts[v]++); const md=modeOf(it.t==='mcq'||it.t==='tf'||it.t==='two'?Q.mode:Q.mode);
+    ov.innerHTML=`<div class="ovtop"><span class="tag">${md[1]} ${md[2]} · سؤال ${Q.i+1} من ${Q.list.length} · ${esc(it.l)}</span>${it.gold?'<span class="gold">⭐ سؤال ذهبي ×٣</span>':''}${Q.mode==='survival'?`<span class="tag">🛡️ صامد ${answerPool().length}</span>`:''}
       ${rev?'':`<div class="clock ${secs<=5?'low':''}" style="--p:${(left/(Q.secs*10)).toFixed(1)}%"><span>${secs}</span></div>`}
-      <div class="row"><span class="tag">أجاب ${Object.keys(Q.ans).length} من ${livePool().length}</span>
+      <div class="row"><span class="tag">أجاب ${Object.keys(Q.ans).length} من ${answerPool().length}</span>
       ${rev?`<button class="pri" data-a="next">${Q.i+1<Q.list.length?'السؤال التالي ←':'النتيجة النهائية 🏆'}</button>`:`<button data-a="reveal">أظهر الإجابة</button>`}
       <button data-a="stop">إنهاء</button></div></div>
-      <div class="qtext" dir="auto">${esc(it.q)}</div>
-      <div class="qgrid">${it.o.map((o,k)=>`<div class="opt o${k} ${rev?(k===it.k?'ok':'dim'):''}"><b>${'أبجد'[k]}</b><span dir="auto">${esc(o)}</span>${rev?`<span class="n">${counts[k]} ✋</span>`:''}</div>`).join('')}</div>
-      ${rev?`<div class="trow">${c.teams.map((t,i)=>{ const st=Q.stat[i]||{ok:0,n:0}; return `<div class="tres" style="${teamTag(i)}">${esc(t.name)} +${Q.gain[i]||0}<small>${st.ok} من ${st.n} صح · المجموع ${c.scores[i]||0}</small></div>`; }).join('')}</div>`:''}`;
+      <div class="qtext" dir="auto">${esc(it.q)}</div>${it.cand!=null?`<div class="cand" dir="auto">${esc(it.cand)}</div>`:''}
+      <div class="qgrid">${it.o.map((o,k)=>{ const hid=!rev&&Q.mode==='reveal'&&k>=Q.shown; return `<div class="opt ${it.cls[k]} ${rev?(k===it.k?'ok':'dim'):''}${hid?' hid':''}"><b>${it.lab[k]}</b><span dir="auto">${hid?'…':esc(o)}</span>${rev?`<span class="n">${counts[k]} ✋</span>`:''}</div>`; }).join('')}</div>
+      ${rev&&Q.mode==='buzzer'?`<p style="text-align:center;font-size:22px">🔔 ${Q.first?'أول إجابة صحيحة: <b>'+esc(Q.first)+'</b>':'ما أحد جاوب صح'}</p>`:''}
+      ${rev?`<div class="trow">${c.teams.map((t,i)=>{ const st=Q.stat[i]||{ok:0,n:0}; return `<div class="tres" style="${teamTag(i)}">${esc(t.name)} ${(Q.gain[i]||0)<0?'':'+'}${Q.gain[i]||0}<small>${st.ok} من ${st.n} صح · المجموع ${c.scores[i]||0}</small></div>`; }).join('')}</div>`:''}`;
   }
   function startQuiz(){ const c=C(); let all=[];
     const ss=selSet(); units().forEach(u=>u.l.forEach(l=>{ if(ss.has(l.id)) lessonQ(l).forEach(x=>all.push({l:l.n,x})); }));
     all=shuffle(all).slice(0,qn);
-    Q={phase:'q', i:-1, secs:qs, ans:{}, gain:{}, stat:{}, list:all.map(({l,x})=>{ const o=shuffle(x.slice(1).map((t,j)=>({t,ok:j===0}))); return {l, q:x[0], o:o.map(y=>y.t), k:o.findIndex(y=>y.ok)}; })};
+    const mk=(l,x,t)=>{ const L='أبجد', C4=['o0','o1','o2','o3'];
+      if(t==='tf'){ const good=Math.random()<.5, cand=good?x[1]:x[2+Math.floor(Math.random()*3)];
+        return {l,t,q:x[0],cand,o:['صح ✓','خطأ ✗'],cls:['o3','o0'],lab:['✓','✗'],k:good?0:1}; }
+      if(t==='two'){ const o=shuffle([{t:x[1],ok:1},{t:x[2+Math.floor(Math.random()*3)],ok:0}]);
+        return {l,t,q:x[0],o:o.map(y=>y.t),cls:['o1','o2'],lab:['أ','ب'],k:o.findIndex(y=>y.ok)}; }
+      const o=shuffle(x.slice(1).map((v,j)=>({t:v,ok:j===0}))); return {l,t:'mcq',q:x[0],o:o.map(y=>y.t),cls:C4,lab:[...L],k:o.findIndex(y=>y.ok)}; };
+    const list=all.map(({l,x},i)=>{ const t=qm==='tf'?'tf':qm==='two'?'two':qm==='mix'?['mcq','tf','two','mcq'][Math.floor(Math.random()*4)]:'mcq';
+      const it=mk(l,x,t); if(qm==='gold'||qm==='mix') it.gold=Math.random()<.3; return it; });
+    if((qm==='gold'||qm==='mix')&&list.length&&!list.some(x=>x.gold)) list[Math.floor(Math.random()*list.length)].gold=true;
+    Q={phase:'q', i:-1, mode:qm, secs:qs, ans:{}, at:{}, gain:{}, stat:{}, out:new Set(), shown:4, list};
     if(c.hide && !c.revealed){ c.revealed=true; save(); }
     nextQ(); }
   function nextQ(){ clearInterval(qTimer); Q.i++;
     if(Q.i>=Q.list.length){ Q.phase='end'; sync(); snd('win'); confetti(); OV='res'; drawOv(); return; }
-    Q.phase='q'; Q.ans={}; Q.gain={}; Q.stat={}; Q.end=Date.now()+Q.secs*1000; sync(); drawOv();
+    Q.phase='q'; Q.ans={}; Q.at={}; Q.gain={}; Q.stat={}; Q.start=Date.now(); Q.end=Date.now()+Q.secs*1000; Q.shown=Q.mode==='reveal'?1:4;
+    if(Q.mode==='survival'&&!answerPool().length&&livePool().length) Q.out=new Set(); sync(); drawOv();
     let lastS=-1;
     qTimer=setInterval(()=>{ if(!Q||Q.phase!=='q'){ clearInterval(qTimer); return; }
       const left=Q.end-Date.now(), s=Math.ceil(left/1000);
+      if(Q.mode==='reveal'){ const sh=Math.min(4,1+Math.floor((Date.now()-Q.start)/(Q.secs*1000/4))); if(sh!==Q.shown){ Q.shown=sh; sync(); } }
       if(s!==lastS){ lastS=s; if(s<=5&&s>0) snd('tick'); if(OV==='quiz') drawOv(); }
       if(left<=0) revealQ(); },200); }
   function revealQ(){ if(!Q||Q.phase!=='q') return; clearInterval(qTimer); const c=C(), it=Q.list[Q.i];
+    const m=Q.mode, mult=it.gold?3:1, right=sid=>Q.ans[sid]===it.k;
+    let first=null; if(m==='buzzer'){ Object.keys(Q.ans).filter(right).forEach(sid=>{ if(first==null||Q.at[sid].t<Q.at[first].t) first=sid; }); }
+    const outBefore=new Set(Q.out);
     c.teams.forEach((t,i)=>{ const mem=c.students.filter(s=>s.team===i&&s.sid&&(conns.has(s.sid)||(s.sid in Q.ans)));
-      const ok=mem.filter(s=>Q.ans[s.sid]===it.k).length, g=mem.length?Math.round(10*ok/mem.length):0;
-      Q.stat[i]={ok,n:mem.length}; Q.gain[i]=g; c.scores[i]=(c.scores[i]||0)+g; });
+      const n=mem.length, okm=mem.filter(s=>right(s.sid)), ok=okm.length; let g=0;
+      if(!n) g=0;
+      else if(m==='speed') g=Math.round(okm.reduce((a,s)=>a+5+10*Math.max(0,1-Q.at[s.sid].t/(Q.secs*1000)),0)/n);
+      else if(m==='risk'){ const bad=mem.filter(s=>(s.sid in Q.ans)&&!right(s.sid)).length; g=Math.round((10*ok-5*bad)/n); }
+      else if(m==='survival'){ const alive=mem.filter(s=>!outBefore.has(s.sid)); g=Math.round(10*alive.filter(s=>right(s.sid)).length/n);
+        alive.forEach(s=>{ if(!right(s.sid)) Q.out.add(s.sid); }); }
+      else if(m==='buzzer') g=first&&mem.some(s=>s.sid===first)?15:0;
+      else if(m==='reveal') g=Math.round(okm.reduce((a,s)=>a+5*(5-(Q.at[s.sid].sh||4)),0)/n);
+      else g=Math.round(10*ok/n);
+      g*=mult; Q.stat[i]={ok,n}; Q.gain[i]=g; c.scores[i]=(c.scores[i]||0)+g; });
+    Q.first=first?(c.students.find(s=>s.sid===first)||{}).name:null;
     Q.phase='r'; save(); snd('ok'); sync(); drawOv(); }
   function stopQuiz(){ clearInterval(qTimer); Q=null; closeOv(); sync(); }
 
@@ -517,6 +564,7 @@ function teacher(){
     const b=e.target.closest('[data-a]'); if(!b) return; const a=b.dataset.a, c=C();
     if(a==='close'){ clearInterval(pickAnim); if(OV==='pick'){ pickId=null; } if(Q&&(Q.phase==='setup'||Q.phase==='end')) Q=null; closeOv(); sync(); return; }
     if(a==='start'){ if(avail()) startQuiz(); return; }
+    if(a==='mode'){ qm=b.dataset.m; ls.set('firaq_qm',qm); drawOv(); return; }
     if(a==='reveal'){ revealQ(); return; }
     if(a==='next'){ nextQ(); return; }
     if(a==='stop'){ stopQuiz(); return; }
@@ -557,7 +605,9 @@ function teacher(){
       mates: vis&&c.mates ? c.students.filter(x=>x!==st&&x.team===st.team).map(x=>x.name):[], picked: pickId===st.id };
     if(vis){ m.score=c.scores[st.team]||0; m.rank=1+c.scores.filter(v=>v>m.score).length; m.nt=c.teams.length; m.fin=!!(Q&&Q.phase==='end'); }
     if(Q && vis && (Q.phase==='q'||Q.phase==='r')){ const it=Q.list[Q.i];
-      m.quiz={phase:Q.phase, n:Q.i+1, total:Q.list.length, q:it.q, opts:it.o, my:(sid in Q.ans)?Q.ans[sid]:null,
+      const md=modeOf(Q.mode), hideFrom=Q.phase==='q'&&Q.mode==='reveal'?Q.shown:9;
+      m.quiz={phase:Q.phase, n:Q.i+1, total:Q.list.length, q:it.q, cand:it.cand, cls:it.cls, lab:it.lab, opts:it.o.map((o,k)=>k<hideFrom?o:null), my:(sid in Q.ans)?Q.ans[sid]:null,
+        mode:md[1]+' '+md[2], gold:!!it.gold, out:Q.mode==='survival'&&Q.out.has(sid)&&!(sid in Q.ans), first:Q.phase==='r'&&Q.mode==='buzzer'?(Q.first||''):null,
         left: Q.phase==='q'? Math.max(0,Q.end-Date.now()):0, correct: Q.phase==='r'?it.k:null, gained: Q.phase==='r'?(Q.gain[st.team]||0):null }; }
     return m; }
   function send(conn,m){ try{ if(conn.open) conn.send(m); }catch(e){} }
@@ -573,10 +623,11 @@ function teacher(){
       let s=c.students.find(x=>x.sid===sid);
       if(s) s.name=name; else { s={id:rid(8), sid, name, team:c.auto?smallest(c):null}; c.students.push(s); fresh.add(s.id); }
       save(); sync(); return; }
-    if(d.t==='ans' && Q && Q.phase==='q' && d.qi===Q.i && Number.isInteger(d.c) && d.c>=0 && d.c<4){
-      const st=c.students.find(x=>x.sid===sid); if(!st||st.team==null||(sid in Q.ans)) return;
-      Q.ans[sid]=d.c; send(conn,msgFor(sid)); drawOv();
-      if(Object.keys(Q.ans).length>=livePool().length) revealQ(); return; }
+    if(d.t==='ans' && Q && Q.phase==='q' && d.qi===Q.i && Number.isInteger(d.c) && d.c>=0 && d.c<Q.list[Q.i].o.length && d.c<Q.shown){
+      const st=c.students.find(x=>x.sid===sid); if(!st||st.team==null||(sid in Q.ans)||Q.out.has(sid)) return;
+      Q.ans[sid]=d.c; Q.at[sid]={t:Date.now()-Q.start, sh:Q.shown}; send(conn,msgFor(sid)); drawOv();
+      if(Q.mode==='buzzer'&&d.c===Q.list[Q.i].k){ revealQ(); return; }
+      if(Object.keys(Q.ans).length>=answerPool().length) revealQ(); return; }
     if(d.t==='leave'){ c.students=c.students.filter(s=>s.sid!==sid); save(); sync(); }
   }
   const boot=()=>{ CAT=null; loadForm(); $('#setup').classList.remove('hidden'); };
@@ -620,19 +671,21 @@ function student(host){
   let qTick=null, wasPicked=false;
   function quizView(m){ const z=m.quiz;
     const strip=`<div class="tstrip" style="background:${esc(m.team.bg)};color:${esc(m.team.ink)}"><span>${esc(m.team.name)}</span><span>${m.score} نقطة · المركز ${m.rank}</span></div>`;
-    const btns=z.opts.map((o,k)=>`<button class="qbtn o${k}${z.my===k?' mine':''}" data-k="${k}" ${z.my!=null||z.phase!=='q'?'disabled':''}><b>${'أبجد'[k]}</b><span dir="auto">${esc(o)}</span></button>`).join('');
+    const cls=z.cls||['o0','o1','o2','o3'], lab=z.lab||[...'أبجد'];
+    const btns=z.opts.map((o,k)=>`<button class="qbtn ${cls[k]}${z.my===k?' mine':''}${o==null?' hid':''}" data-k="${k}" ${z.my!=null||z.phase!=='q'||o==null||z.out?'disabled':''}><b>${esc(lab[k])}</b><span dir="auto">${o==null?'…':esc(o)}</span></button>`).join('');
+    const head=`<div class="row" style="justify-content:center;gap:8px"><span class="note">${esc(z.mode||'')}</span>${z.gold?'<span class="gold">⭐ ×٣</span>':''}</div>`;
     if(z.phase==='q'){
       const end=Date.now()+z.left;
       body.innerHTML=`<div class="sq">${strip}<div class="row" style="justify-content:space-between"><span class="note">سؤال ${z.n} من ${z.total}</span><b id="sleft" style="font-size:22px"></b></div>
-        <div class="qt" dir="auto">${esc(z.q)}</div>${btns}<div class="center" style="padding:8px">${z.my!=null?'تم إرسال إجابتك ✓ انتظر النتيجة…':''}</div></div>`;
+        ${head}<div class="qt" dir="auto">${esc(z.q)}</div>${z.cand!=null?`<div class="scand" dir="auto">${esc(z.cand)}</div>`:''}${z.out?'<div class="verdict">🛡️ طلعت من اللعبة، شجّع فريقك!</div>':btns}<div class="center" style="padding:8px">${z.my!=null?'تم إرسال إجابتك ✓ انتظر النتيجة…':''}</div></div>`;
       const tick=()=>{ const s=Math.max(0,Math.ceil((end-Date.now())/1000)); const el=$('#sleft'); if(el) el.textContent='⏱ '+s; if(s<=0){ clearInterval(qTick); body.querySelectorAll('.qbtn').forEach(b=>b.disabled=true); } };
       tick(); qTick=setInterval(tick,250);
       body.querySelectorAll('.qbtn').forEach(b=>b.onclick=()=>{ const k=+b.dataset.k; body.querySelectorAll('.qbtn').forEach(x=>x.disabled=true); b.classList.add('mine'); sendM({t:'ans',qi:z.n-1,c:k}); try{ navigator.vibrate&&navigator.vibrate(30); }catch(x){} });
     } else {
       const ok=z.my===z.correct, none=z.my==null;
       body.innerHTML=`<div class="sq">${strip}<div class="verdict" style="margin-top:20px">${none?'⏰ ما جاوبت':ok?'✅ إجابة صحيحة!':'❌ إجابة خاطئة'}</div>
-        <p style="text-align:center;font-size:18px">الإجابة الصحيحة: <b>${esc(z.opts[z.correct])}</b></p>
-        <div class="verdict" style="font-size:24px">فريقك +${z.gained} نقطة</div><p class="note" style="text-align:center">انتظر السؤال التالي…</p></div>`;
+        <p style="text-align:center;font-size:18px">الإجابة الصحيحة: <b>${esc(z.opts[z.correct])}</b></p>${z.first!=null?`<p style="text-align:center">🔔 ${z.first?'الأسرع: '+esc(z.first):'ما أحد جاوب صح'}</p>`:''}
+        <div class="verdict" style="font-size:24px">فريقك ${z.gained<0?'':'+'}${z.gained} نقطة</div><p class="note" style="text-align:center">انتظر السؤال التالي…</p></div>`;
       try{ navigator.vibrate&&navigator.vibrate(ok?[60,40,60]:200); }catch(x){}
     }
   }
