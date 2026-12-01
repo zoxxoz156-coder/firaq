@@ -288,6 +288,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const PAL = [['الأحمر','#e5484d','#fff'],['الأزرق','#3e63dd','#fff'],['الأخضر','#2b9a66','#fff'],['البرتقالي','#f76b15','#fff'],['البنفسجي','#8e4ec6','#fff'],['الفيروزي','#0d9b8a','#fff'],['الوردي','#d6409f','#fff'],['الذهبي','#ffc53d','#2a1f00']];
 const rid = n => { const a='abcdefghjkmnpqrstuvwxyz23456789'; let s=''; for (const x of crypto.getRandomValues(new Uint8Array(n))) s+=a[x%a.length]; return s; };
 const ls = { get(k){ try{return localStorage.getItem(k)}catch(e){return null} }, set(k,v){ try{localStorage.setItem(k,v)}catch(e){} } };
+const ss = { get(k){ try{return sessionStorage.getItem(k)}catch(e){return null} }, set(k,v){ try{sessionStorage.setItem(k,v)}catch(e){} } };
 const joinId = new URLSearchParams(location.search).get('join');
 
 if (joinId) student(joinId); else teacher();
@@ -619,7 +620,9 @@ function teacher(){
       if(!c.open){ send(conn,{t:'err',msg:'الانضمام متوقف الآن'}); return; }
       const name=d.name.replace(/\s+/g,' ').trim().slice(0,40);
       if(name.length<2){ send(conn,{t:'err',msg:'اكتب اسمك'}); return; }
-      if(c.students.some(s=>s.sid!==sid && s.name===name)){ send(conn,{t:'err',msg:'هذا الاسم مستخدم، أضف اسم العائلة'}); return; }
+      const twin=c.students.find(s=>s.sid!==sid && s.name===name);
+      if(twin && conns.has(twin.sid)){ send(conn,{t:'err',msg:'هذا الاسم مستخدم، أضف اسم العائلة'}); return; }
+      if(twin){ c.students=c.students.filter(x=>x.sid!==sid); twin.sid=sid; }   // نفس الطالب رجع من تبويب جديد
       let s=c.students.find(x=>x.sid===sid);
       if(s) s.name=name; else { s={id:rid(8), sid, name, team:c.auto?smallest(c):null}; c.students.push(s); fresh.add(s.id); }
       save(); sync(); return; }
@@ -637,7 +640,7 @@ function teacher(){
 /* =================== الطالب =================== */
 function student(host){
   $('#stu').classList.remove('hidden');
-  let sid=ls.get('firaq_sid'); if(!sid){ sid='s'+rid(14); ls.set('firaq_sid',sid); }
+  let sid=ss.get('firaq_sid'); if(!sid){ sid='s'+rid(14); ss.set('firaq_sid',sid); }  // معرّف لكل تبويب، فجهازان أو تبويبان لا يتداخلان
   let peer=null, conn=null, last=null, err='', draft=ls.get('firaq_name')||'', retry, pending=null, ready=false;
   const body=$('#sBody');
   const banner=on=>$('#sBanner').classList.toggle('hidden',!on);
