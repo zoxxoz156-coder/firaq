@@ -60,7 +60,8 @@ header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-conte
 .qrside{background:var(--card);border-radius:22px;padding:14px 18px;display:flex;align-items:center;gap:18px;cursor:zoom-in;flex:none}
 .qrbox{width:clamp(160px,30vh,280px);aspect-ratio:1;flex:none}
 .qrbox svg{width:100%;height:100%;display:block}
-.qmeta{text-align:center;display:flex;flex-direction:column;gap:4px;max-width:160px}
+.qmeta{text-align:center;display:flex;flex-direction:column;gap:4px;flex:1 1 130px;min-width:120px;max-width:200px}
+@media(max-width:820px){.qrside{flex:1 1 100%;flex-direction:column}.qmeta{max-width:none}}
 .count{font-size:clamp(40px,4.5vw,60px);font-weight:700;line-height:1}
 .count small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
 .qrside .link{direction:ltr;font-size:11px;color:var(--mute);word-break:break-all}
