@@ -108,6 +108,21 @@ header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-conte
 .teamcard ul{list-style:none;padding:0;margin:14px 0;font-size:19px;line-height:1.9}
 .teamcard .chg{background:#ffffff33;color:inherit;margin-top:14px;font-weight:500}
 .banner{position:fixed;top:0;inset-inline:0;background:#e5484d;color:#fff;text-align:center;padding:8px;font-size:15px;z-index:9}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 18px;font-weight:500}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.subj{min-height:60px;border-radius:16px;background:var(--acc2);font-weight:700;font-size:17px}
+.subj.on{background:var(--acc);color:#fff}
+.tree{display:grid;gap:10px;max-height:460px;overflow:auto}
+.tu{background:#f6f7fb;border-radius:16px;padding:10px 14px}
+.tu h4{margin:0 0 4px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tu h4 button{min-height:32px;padding:2px 12px;font-size:13px;flex:none}
+.tu label{display:flex;gap:10px;align-items:center;padding:4px 0;font-size:15px;cursor:pointer}
+.tu input{width:20px;height:20px;min-height:auto;accent-color:var(--acc);flex:none}
+.tu .n{opacity:.55;font-size:13px;white-space:nowrap}
+.ov .tu{background:#1f232b}
+.myq{display:grid;gap:8px}
 .err{color:#d13f44;font-weight:700;min-height:1.5em;text-align:center}
 /* النقاط */
 .col .sc{display:flex;align-items:center;gap:6px;flex:none}
@@ -162,21 +177,40 @@ header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-conte
 <!-- ============ تجهيز المعلم ============ -->
 <div id="setup" class="wrap hidden">
   <header class="top">
-    <div class="brand"><div class="mark" aria-hidden="true">ف</div><div class="logo">فِرَق لغتي<small>لغتي الخالدة · الصف الثاني المتوسط</small></div></div>
+    <div class="brand"><div class="mark" aria-hidden="true">ف</div><div class="logo">فِرَق الفصل<small>الصف الثاني المتوسط · المنهج السعودي</small></div></div>
   </header>
 
   <div id="fileWarn" class="warn hidden"><b>الملف مفتوح من جهازك مباشرة</b>
     جوالات الطلاب تحتاج رابط إنترنت. افتح <span dir="ltr">app.netlify.com/drop</span> واسحب هذا الملف إليه، ثم افتح التطبيق من الرابط الذي يعطيك إياه.</div>
 
+  <section class="card" id="lessonCard">
+    <h2>١. بدء حصة</h2>
+    <p class="h">اختر الترم والمادة والدروس اللي بتكون عليها أسئلة المسابقة.</p>
+    <div class="row" style="margin-bottom:12px"><span class="note">الترم</span><div class="pills" id="termPills"></div></div>
+    <div class="subjects" id="subjBtns"></div>
+    <div class="row" style="justify-content:space-between;margin:14px 0 8px"><b id="selSum"></b><div class="row"><button type="button" id="selAll" style="min-height:36px;padding:4px 14px;font-size:14px">تحديد الكل</button><button type="button" id="selNone" style="min-height:36px;padding:4px 14px;font-size:14px">إلغاء التحديد</button></div></div>
+    <div class="tree" id="tree"></div>
+    <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;padding:6px 0">+ أسئلتي (أضف أسئلتك لأي درس)</summary>
+      <form id="myqForm" class="myq" style="margin-top:10px">
+        <select id="mqLesson" aria-label="الدرس"></select>
+        <input id="mqQ" dir="auto" placeholder="نص السؤال" maxlength="200" aria-label="نص السؤال">
+        <input id="mqA" dir="auto" placeholder="الإجابة الصحيحة" maxlength="80" aria-label="الإجابة الصحيحة">
+        <div class="row"><input id="mqB" dir="auto" placeholder="خيار خاطئ ١" maxlength="80" style="flex:1 1 140px" aria-label="خيار خاطئ ١"><input id="mqC" dir="auto" placeholder="خيار خاطئ ٢" maxlength="80" style="flex:1 1 140px" aria-label="خيار خاطئ ٢"><input id="mqD" dir="auto" placeholder="خيار خاطئ ٣" maxlength="80" style="flex:1 1 140px" aria-label="خيار خاطئ ٣"></div>
+        <div class="row"><button class="pri">أضف السؤال</button><span class="note" id="mqMsg"></span></div>
+      </form>
+      <div id="mqList" style="margin-top:10px;display:grid;gap:6px"></div>
+    </details>
+  </section>
+
   <section class="card">
-    <h2>الفرق</h2>
+    <h2>٢. الفرق</h2>
     <p class="h">حدّد عدد الفرق وسمّها. الطلاب يدخلون بأسمائهم وأنت تحط كل واحد في الفريق اللي تبيه.</p>
     <div class="stepper"><button id="tMinus" aria-label="أنقص">−</button><b id="tNum">4</b><button id="tPlus" aria-label="زد">+</button><span class="note">فرق</span></div>
     <div class="teams" id="teamNames"></div>
   </section>
 
   <section class="card opts">
-    <h2>الخيارات</h2>
+    <h2>٣. الخيارات</h2>
     <label><input type="checkbox" id="oHide"> إخفاء الفرق عن الطلاب حتى أضغط «اكشف الفرق»</label>
     <label><input type="checkbox" id="oMates"> يرى الطالب أسماء زملائه في الفريق</label>
     <label><input type="checkbox" id="oAuto"> وزّع الطلاب تلقائياً عند دخولهم (أقدر أغيّر بعدها)</label>
@@ -351,6 +385,12 @@ const BANK = [
 ]},
 ];
 </script>
+<script src="bank-arabic2.js" defer></script>
+<script src="bank-english.js" defer></script>
+<script src="bank-islamic.js" defer></script>
+<script src="bank-math.js" defer></script>
+<script src="bank-science.js" defer></script>
+<script src="bank-social.js" defer></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -366,15 +406,61 @@ if (joinId) student(joinId); else teacher();
 function teacher(){
   const KEY='firaq_v2';
   const defTeams = n => PAL.slice(0,n).map((p,i)=>({name:'الفريق '+p[0], c:i}));
-  const mkClass = name => ({id:rid(6), name, students:[], teams:defTeams(4), scores:[0,0,0,0], hide:true, mates:true, auto:false, revealed:false, open:true});
+  const mkClass = name => ({id:rid(6), name, students:[], teams:defTeams(4), scores:[0,0,0,0], subj:'arabic', term:1, sel:null, hide:true, mates:true, auto:false, revealed:false, open:true});
   let S; try{ S=JSON.parse(ls.get(KEY)); }catch(e){}
   if(!S || !Array.isArray(S.classes)) S={peerId:'firaq-'+rid(10), cur:null, classes:[]};
   if(!S.classes.length){ const c=mkClass('لغتي الخالدة'); S.classes.push(c); S.cur=c.id; }
   S.classes.forEach(c=>{ if(!Array.isArray(c.scores)) c.scores=[]; while(c.scores.length<c.teams.length) c.scores.push(0); c.scores.length=c.teams.length; });
   const save=()=>ls.set(KEY, JSON.stringify(S));
-  const CLS='لغتي الخالدة';
-  { const c0=S.classes.find(c=>c.id===S.cur)||S.classes[0]; S.classes=[c0]; S.cur=c0.id; c0.name=CLS; }
+  { const c0=S.classes.find(c=>c.id===S.cur)||S.classes[0]; S.classes=[c0]; S.cur=c0.id; if(!c0.subj) c0.subj='arabic'; if(!c0.term) c0.term=1; }
   const C=()=>S.classes[0];
+
+  /* ---- المنهج والدروس ---- */
+  const SUBJ=[['arabic','لغتي الخالدة'],['math','الرياضيات'],['science','العلوم'],['social','الدراسات الاجتماعية'],['islamic','الدراسات الإسلامية'],['english','اللغة الإنجليزية']];
+  const subjName=s=>(SUBJ.find(x=>x[0]===s)||['',''])[1];
+  let MYQ; try{ MYQ=JSON.parse(ls.get('firaq_myq'))||{}; }catch(e){ MYQ={}; }
+  const saveMyq=()=>ls.set('firaq_myq',JSON.stringify(MYQ));
+  let CAT=null;
+  function cat(){ if(CAT) return CAT; CAT={}; const src=[];
+    if(typeof BANK!=='undefined'){ const m=new Map(); BANK.forEach(b=>{ if(!m.has(b.u)) m.set(b.u,[b.un,[]]); m.get(b.u)[1].push([b.l,b.q]); }); src.push({s:'arabic',t:1,u:[...m.values()]}); }
+    (window.FQB||[]).forEach(b=>src.push(b));
+    src.forEach(b=>{ const k=b.s+b.t, base=(CAT[k]||[]).length;
+      CAT[k]=(CAT[k]||[]).concat(b.u.map((u,ui)=>({n:u[0], l:u[1].map((l,li)=>({id:`${b.s}-${b.t}-${base+ui}-${li}`, n:l[0], q:l[1]}))}))); });
+    return CAT; }
+  const units=()=>cat()[C().subj+C().term]||[];
+  const lessonQ=l=>l.q.concat(MYQ[l.id]||[]);
+  const selSet=()=>new Set(C().sel||[]);
+  const allIds=()=>units().flatMap(u=>u.l.map(l=>l.id));
+  const avail=()=>{ const s=selSet(); let n=0; units().forEach(u=>u.l.forEach(l=>{ if(s.has(l.id)) n+=lessonQ(l).length; })); return n; };
+  const nSel=()=>{ const s=selSet(); return allIds().filter(id=>s.has(id)).length; };
+  function treeHTML(){ const s=selSet();
+    return units().map((u,ui)=>`<div class="tu"><h4><span>${esc(u.n)}</span><button type="button" data-unit="${ui}">الكل</button></h4>${u.l.map(l=>`<label><input type="checkbox" data-l="${esc(l.id)}" ${s.has(l.id)?'checked':''}><span dir="auto">${esc(l.n)}</span><span class="n">(${lessonQ(l).length})</span></label>`).join('')}</div>`).join('') || '<p class="note">ما فيه دروس لهذي المادة في هذا الترم.</p>'; }
+  function toggleUnit(ui){ const u=units()[ui]; if(!u) return; const s=selSet(); const all=u.l.every(l=>s.has(l.id)); u.l.forEach(l=>all?s.delete(l.id):s.add(l.id)); C().sel=[...s]; save(); }
+  function toggleLesson(id,on){ const s=selSet(); on?s.add(id):s.delete(id); C().sel=[...s]; save(); }
+  function setSubj(sb,t){ const c=C(); if(sb) c.subj=sb; if(t) c.term=t; c.name=subjName(c.subj); c.sel=allIds(); save(); renderLessons(); }
+  function updSum(){ const el=$('#selSum'); if(el) el.textContent=`${nSel()} درس مختار · ${avail()} سؤال`; }
+  function renderLessons(){ const c=C(); c.name=subjName(c.subj);
+    $('#termPills').innerHTML=[1,2].map(t=>`<button type="button" class="pill${c.term===t?' on':''}" data-term="${t}">الفصل الدراسي ${t===1?'الأول':'الثاني'}</button>`).join('');
+    $('#subjBtns').innerHTML=SUBJ.map(([k,n])=>`<button type="button" class="subj${c.subj===k?' on':''}" data-subj="${k}">${esc(n)}</button>`).join('');
+    $('#tree').innerHTML=treeHTML(); updSum();
+    $('#mqLesson').innerHTML=units().map(u=>`<optgroup label="${esc(u.n)}">${u.l.map(l=>`<option value="${esc(l.id)}">${esc(l.n)}</option>`).join('')}</optgroup>`).join('');
+    renderMyq(); }
+  function renderMyq(){ const names=new Map(); units().forEach(u=>u.l.forEach(l=>names.set(l.id,l.n))); const rows=[];
+    Object.entries(MYQ).forEach(([id,arr])=>{ if(!names.has(id)) return; arr.forEach((q,k)=>rows.push(`<div class="row" style="justify-content:space-between;background:#f6f7fb;border-radius:12px;padding:8px 12px"><span><b dir="auto">${esc(q[0])}</b> <span class="note">— ${esc(names.get(id))} · الصحيحة: ${esc(q[1])}</span></span><button type="button" data-mqdel="${esc(id)}" data-k="${k}" style="min-height:34px">حذف</button></div>`)); });
+    $('#mqList').innerHTML=rows.join('')||'<p class="note">ما أضفت أسئلة لهذي المادة بعد.</p>'; }
+  $('#lessonCard').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.term){ setSubj(null,+b.dataset.term); }
+    else if(b.dataset.subj){ setSubj(b.dataset.subj,null); }
+    else if(b.dataset.unit!=null){ toggleUnit(+b.dataset.unit); renderLessons(); }
+    else if(b.id==='selAll'){ C().sel=allIds(); save(); renderLessons(); }
+    else if(b.id==='selNone'){ C().sel=[]; save(); renderLessons(); }
+    else if(b.dataset.mqdel){ const arr=MYQ[b.dataset.mqdel]; if(arr){ arr.splice(+b.dataset.k,1); if(!arr.length) delete MYQ[b.dataset.mqdel]; saveMyq(); renderLessons(); } } });
+  $('#tree').addEventListener('change',e=>{ const id=e.target.dataset.l; if(id){ toggleLesson(id,e.target.checked); updSum(); } });
+  $('#myqForm').addEventListener('submit',e=>{ e.preventDefault(); const ids=['mqQ','mqA','mqB','mqC','mqD']; const v=ids.map(i=>$('#'+i).value.replace(/\s+/g,' ').trim());
+    if(v.some(x=>!x)){ $('#mqMsg').textContent='عبّ السؤال والخيارات الأربعة'; return; }
+    if(new Set(v.slice(1)).size<4){ $('#mqMsg').textContent='الخيارات لازم تكون مختلفة'; return; }
+    const id=$('#mqLesson').value; if(!id) return; (MYQ[id]=MYQ[id]||[]).push(v); saveMyq();
+    ids.forEach(i=>$('#'+i).value=''); toggleLesson(id,true); renderLessons(); $('#mqMsg').textContent='تمت إضافة السؤال ✓'; });
   const baseUrl = location.href.split('?')[0].split('#')[0];
   const joinUrl = () => baseUrl + '?join=' + encodeURIComponent(S.peerId);
   if(!/^https?:$/.test(location.protocol)) $('#fileWarn').classList.remove('hidden');
@@ -384,7 +470,7 @@ function teacher(){
 
   /* ---- التجهيز ---- */
   function loadForm(){ const c=C(); S.cur=c.id;
-    $('#oHide').checked=c.hide; $('#oMates').checked=c.mates; $('#oAuto').checked=c.auto; renderTeams(); }
+    $('#oHide').checked=c.hide; $('#oMates').checked=c.mates; $('#oAuto').checked=c.auto; if(!Array.isArray(c.sel)) c.sel=allIds(); renderLessons(); renderTeams(); }
   function renderTeams(){ const c=C(); $('#tNum').textContent=c.teams.length;
     $('#teamNames').innerHTML=c.teams.map((t,i)=>`<div class="tname"><span class="dot" style="background:${PAL[t.c][1]}"></span><input data-t="${i}" value="${esc(t.name)}" aria-label="اسم الفريق"></div>`).join(''); }
   $('#teamNames').addEventListener('input',e=>{ const i=e.target.dataset.t; if(i==null) return; C().teams[i].name=e.target.value.slice(0,40); save(); });
@@ -467,20 +553,16 @@ function teacher(){
   const shuffle=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 
   /* ---- مسابقة لغتي ---- */
-  let Q=null, qTimer=null, sel;
-  try{ sel=new Set(JSON.parse(ls.get('firaq_qsel'))); }catch(e){}
-  if(!sel || !sel.size) sel=new Set(BANK.map((b,i)=>b.u===1?i:-1).filter(i=>i>=0));
+  let Q=null, qTimer=null;
   let qn=+(ls.get('firaq_qn')||10), qs=+(ls.get('firaq_qs')||20);
-  const avail=()=>{ let n=0; sel.forEach(i=>{ if(BANK[i]) n+=BANK[i].q.length; }); return n; };
   const livePool=()=>C().students.filter(x=>x.sid&&x.team!=null&&conns.has(x.sid));
   $('#quizBtn').onclick=()=>{ if(!Q||Q.phase==='end') Q={phase:'setup'}; openOv('quiz'); };
   function drawQuiz(){ const c=C();
     if(Q.phase==='setup'){
-      const units=[...new Set(BANK.map(b=>b.u))];
-      ov.innerHTML=`<div class="ovtop"><div class="ovh">🏆 مسابقة لغتي — الصف الثاني المتوسط</div><button data-a="close">✕ إغلاق</button></div>
-      <p style="margin:0;opacity:.8">لغتي الخالدة · الفصل الدراسي الأول · اختر الدروس اللي تبي تراجعها</p>
-      <div class="units">${units.map(u=>{ const L=BANK.map((b,i)=>({b,i})).filter(x=>x.b.u===u);
-        return `<div class="unit"><h4><span>${esc(L[0].b.un)}</span><button data-a="unit" data-u="${u}" style="min-height:32px;padding:2px 12px;font-size:14px">الكل</button></h4>${L.map(x=>`<label><input type="checkbox" data-l="${x.i}" ${sel.has(x.i)?'checked':''}> ${esc(x.b.l)} <span style="opacity:.55;font-size:14px">(${x.b.q.length})</span></label>`).join('')}</div>`; }).join('')}</div>
+      const c=C();
+      ov.innerHTML=`<div class="ovtop"><div class="ovh">🏆 مسابقة ${esc(subjName(c.subj))}</div><button data-a="close">✕ إغلاق</button></div>
+      <p style="margin:0;opacity:.8">الصف الثاني المتوسط · الفصل الدراسي ${c.term===1?'الأول':'الثاني'} · تقدر تعدّل الدروس هنا</p>
+      <div class="units" style="margin:14px 0">${treeHTML()}</div>
       <div class="row" style="gap:16px">
         <label>عدد الأسئلة <select id="qn">${[5,10,15,20,30].map(v=>`<option ${v===qn?'selected':''}>${v}</option>`).join('')}</select></label>
         <label>وقت السؤال <select id="qs">${[10,15,20,30,45,60].map(v=>`<option value="${v}" ${v===qs?'selected':''}>${v} ثانية</option>`).join('')}</select></label>
@@ -498,12 +580,12 @@ function teacher(){
       <div class="row"><span class="tag">أجاب ${Object.keys(Q.ans).length} من ${livePool().length}</span>
       ${rev?`<button class="pri" data-a="next">${Q.i+1<Q.list.length?'السؤال التالي ←':'النتيجة النهائية 🏆'}</button>`:`<button data-a="reveal">أظهر الإجابة</button>`}
       <button data-a="stop">إنهاء</button></div></div>
-      <div class="qtext">${esc(it.q)}</div>
-      <div class="qgrid">${it.o.map((o,k)=>`<div class="opt o${k} ${rev?(k===it.k?'ok':'dim'):''}"><b>${'أبجد'[k]}</b><span>${esc(o)}</span>${rev?`<span class="n">${counts[k]} ✋</span>`:''}</div>`).join('')}</div>
+      <div class="qtext" dir="auto">${esc(it.q)}</div>
+      <div class="qgrid">${it.o.map((o,k)=>`<div class="opt o${k} ${rev?(k===it.k?'ok':'dim'):''}"><b>${'أبجد'[k]}</b><span dir="auto">${esc(o)}</span>${rev?`<span class="n">${counts[k]} ✋</span>`:''}</div>`).join('')}</div>
       ${rev?`<div class="trow">${c.teams.map((t,i)=>{ const st=Q.stat[i]||{ok:0,n:0}; return `<div class="tres" style="${teamTag(i)}">${esc(t.name)} +${Q.gain[i]||0}<small>${st.ok} من ${st.n} صح · المجموع ${c.scores[i]||0}</small></div>`; }).join('')}</div>`:''}`;
   }
   function startQuiz(){ const c=C(); let all=[];
-    sel.forEach(i=>{ const b=BANK[i]; if(b) b.q.forEach(x=>all.push({l:b.l,x})); });
+    const ss=selSet(); units().forEach(u=>u.l.forEach(l=>{ if(ss.has(l.id)) lessonQ(l).forEach(x=>all.push({l:l.n,x})); }));
     all=shuffle(all).slice(0,qn);
     Q={phase:'q', i:-1, secs:qs, ans:{}, gain:{}, stat:{}, list:all.map(({l,x})=>{ const o=shuffle(x.slice(1).map((t,j)=>({t,ok:j===0}))); return {l, q:x[0], o:o.map(y=>y.t), k:o.findIndex(y=>y.ok)}; })};
     if(c.hide && !c.revealed){ c.revealed=true; save(); }
@@ -548,9 +630,9 @@ function teacher(){
   function resultsText(){ const c=C(); const d=new Date().toLocaleDateString('ar-SA');
     return [`نتائج ${c.name} — ${d}`, ...c.teams.map((t,i)=>`${t.name}: ${c.scores[i]||0} نقطة — ${c.students.filter(s=>s.team===i).map(s=>s.name).join('، ')||'—'}`)].join('\n'); }
 
-  ov.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b) return; const a=b.dataset.a, c=C();
+  ov.addEventListener('click',e=>{ const ub=e.target.closest('[data-unit]'); if(ub&&OV==='quiz'){ toggleUnit(+ub.dataset.unit); drawOv(); return; }
+    const b=e.target.closest('[data-a]'); if(!b) return; const a=b.dataset.a, c=C();
     if(a==='close'){ clearInterval(pickAnim); if(OV==='pick'){ pickId=null; } if(Q&&(Q.phase==='setup'||Q.phase==='end')) Q=null; closeOv(); sync(); return; }
-    if(a==='unit'){ const ids=BANK.map((x,i)=>x.u===+b.dataset.u?i:-1).filter(i=>i>=0); const all=ids.every(i=>sel.has(i)); ids.forEach(i=>all?sel.delete(i):sel.add(i)); ls.set('firaq_qsel',JSON.stringify([...sel])); drawOv(); return; }
     if(a==='start'){ if(avail()) startQuiz(); return; }
     if(a==='reveal'){ revealQ(); return; }
     if(a==='next'){ nextQ(); return; }
@@ -561,7 +643,7 @@ function teacher(){
     if(a==='copy'){ const txt=resultsText(); try{ navigator.clipboard.writeText(txt).then(()=>{ b.textContent='تم النسخ ✓'; },()=>{ b.textContent='تعذّر النسخ'; }); }catch(x){ b.textContent='تعذّر النسخ'; } return; }
   });
   ov.addEventListener('change',e=>{ const t=e.target;
-    if(t.dataset.l!=null){ const i=+t.dataset.l; t.checked?sel.add(i):sel.delete(i); ls.set('firaq_qsel',JSON.stringify([...sel])); const q=$('#qav'); if(q) q.textContent=avail()+' سؤال متاح'; const st=ov.querySelector('[data-a="start"]'); if(st) st.disabled=!avail(); }
+    if(t.dataset.l!=null){ toggleLesson(t.dataset.l,t.checked); const q=$('#qav'); if(q) q.textContent=avail()+' سؤال متاح'; const st=ov.querySelector('[data-a="start"]'); if(st) st.disabled=!avail(); }
     if(t.id==='qn'){ qn=+t.value; ls.set('firaq_qn',qn); }
     if(t.id==='qs'){ qs=+t.value; ls.set('firaq_qs',qs); } });
   document.addEventListener('keydown',e=>{ if(OV!=='quiz'||!Q) return; if(e.key==='Enter'||e.key==='ArrowLeft'||e.key==='PageDown'){ e.preventDefault(); if(Q.phase==='q') revealQ(); else if(Q.phase==='r') nextQ(); } if(e.key==='Escape' && Q.phase==='setup'){ Q=null; closeOv(); } });
@@ -614,7 +696,8 @@ function teacher(){
       if(Object.keys(Q.ans).length>=livePool().length) revealQ(); return; }
     if(d.t==='leave'){ c.students=c.students.filter(s=>s.sid!==sid); save(); sync(); }
   }
-  loadForm(); $('#setup').classList.remove('hidden');
+  const boot=()=>{ CAT=null; loadForm(); $('#setup').classList.remove('hidden'); };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 }
 
 /* =================== الطالب =================== */
@@ -654,11 +737,11 @@ function student(host){
   let qTick=null, wasPicked=false;
   function quizView(m){ const z=m.quiz;
     const strip=`<div class="tstrip" style="background:${esc(m.team.bg)};color:${esc(m.team.ink)}"><span>${esc(m.team.name)}</span><span>${m.score} نقطة · المركز ${m.rank}</span></div>`;
-    const btns=z.opts.map((o,k)=>`<button class="qbtn o${k}${z.my===k?' mine':''}" data-k="${k}" ${z.my!=null||z.phase!=='q'?'disabled':''}><b>${'أبجد'[k]}</b><span>${esc(o)}</span></button>`).join('');
+    const btns=z.opts.map((o,k)=>`<button class="qbtn o${k}${z.my===k?' mine':''}" data-k="${k}" ${z.my!=null||z.phase!=='q'?'disabled':''}><b>${'أبجد'[k]}</b><span dir="auto">${esc(o)}</span></button>`).join('');
     if(z.phase==='q'){
       const end=Date.now()+z.left;
       body.innerHTML=`<div class="sq">${strip}<div class="row" style="justify-content:space-between"><span class="note">سؤال ${z.n} من ${z.total}</span><b id="sleft" style="font-size:22px"></b></div>
-        <div class="qt">${esc(z.q)}</div>${btns}<div class="center" style="padding:8px">${z.my!=null?'تم إرسال إجابتك ✓ انتظر النتيجة…':''}</div></div>`;
+        <div class="qt" dir="auto">${esc(z.q)}</div>${btns}<div class="center" style="padding:8px">${z.my!=null?'تم إرسال إجابتك ✓ انتظر النتيجة…':''}</div></div>`;
       const tick=()=>{ const s=Math.max(0,Math.ceil((end-Date.now())/1000)); const el=$('#sleft'); if(el) el.textContent='⏱ '+s; if(s<=0){ clearInterval(qTick); body.querySelectorAll('.qbtn').forEach(b=>b.disabled=true); } };
       tick(); qTick=setInterval(tick,250);
       body.querySelectorAll('.qbtn').forEach(b=>b.onclick=()=>{ const k=+b.dataset.k; body.querySelectorAll('.qbtn').forEach(x=>x.disabled=true); b.classList.add('mine'); sendM({t:'ans',qi:z.n-1,c:k}); try{ navigator.vibrate&&navigator.vibrate(30); }catch(x){} });
