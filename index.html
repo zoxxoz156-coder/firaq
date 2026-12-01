@@ -87,6 +87,50 @@ header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-conte
 .teamcard .chg{background:#ffffff33;color:inherit;margin-top:14px;font-weight:500}
 .banner{position:fixed;top:0;inset-inline:0;background:#e5484d;color:#fff;text-align:center;padding:8px;font-size:15px;z-index:9}
 .err{color:#e5484d;font-weight:700;min-height:1.5em;text-align:center}
+/* النقاط */
+.col h3 .sc{display:flex;align-items:center;gap:4px}
+.col h3 .pts{font-size:24px;font-weight:800;min-width:34px;text-align:center}
+.col h3 button{min-height:30px;width:30px;padding:0;border-radius:8px;background:#ffffff33;color:inherit;font-size:18px}
+/* الطبقة فوق الشاشة */
+.ov{position:fixed;inset:0;z-index:50;background:#14161b;color:#f4f4f6;display:flex;flex-direction:column;padding:22px 4vw 26px;overflow:auto}
+.ovtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ov button{background:#2a2e36;color:#fff}
+.ov button.pri{background:#2b9a66}
+.ov .tag{background:#2a2e36;border-radius:99px;padding:4px 14px;font-size:16px}
+.ovh{font-size:clamp(26px,3vw,42px);font-weight:800;margin:10px 0}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.unit{background:#1f232b;border-radius:16px;padding:14px 16px}
+.unit h4{margin:0 0 8px;font-size:19px;display:flex;justify-content:space-between;align-items:center}
+.unit label{display:flex;gap:10px;align-items:center;padding:5px 0;font-size:16px;cursor:pointer}
+.unit input{width:20px;height:20px;min-height:auto}
+.ov select{background:#1f232b;color:#fff;border-color:#3a3f49}
+.qtext{font-size:clamp(28px,4vw,60px);font-weight:800;text-align:center;margin:3vh auto;line-height:1.4;max-width:1300px}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{border-radius:18px;display:flex;align-items:center;gap:16px;padding:18px 22px;font-size:clamp(22px,2.7vw,40px);font-weight:700;color:#fff;min-height:12vh;transition:opacity .3s,transform .3s}
+.opt b{background:#0003;border-radius:12px;min-width:1.6em;text-align:center;flex:none}
+.opt .n{margin-inline-start:auto;font-size:.7em;opacity:.9}
+.opt.dim{opacity:.22}.opt.ok{box-shadow:0 0 0 6px #fff;transform:scale(1.02)}
+.o0{background:#d13f44}.o1{background:#2f5fd0}.o2{background:#c48a00}.o3{background:#1f8a5b}
+.clock{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:800;background:conic-gradient(#2b9a66 var(--p,100%),#2a2e36 0)}
+.clock span{background:#14161b;width:74px;height:74px;border-radius:50%;display:grid;place-items:center}
+.clock.low{background:conic-gradient(#e5484d var(--p,100%),#2a2e36 0)}
+.trow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.tres{border-radius:14px;padding:10px 16px;font-weight:700;font-size:20px;text-align:center;min-width:150px}
+.tres small{display:block;font-weight:500;font-size:15px;opacity:.9}
+.board2{max-width:900px;width:100%;margin:2vh auto;display:flex;flex-direction:column;gap:12px}
+.brow{display:grid;grid-template-columns:52px minmax(0,1fr) 80px;align-items:center;gap:12px;font-size:clamp(20px,2.4vw,30px);font-weight:800}
+.brow .bar{height:52px;border-radius:12px;display:flex;align-items:center;padding:0 16px;min-width:fit-content;transition:width .8s}
+.brow .num{text-align:end}
+.pickname{font-size:clamp(48px,9vw,140px);font-weight:800;text-align:center;margin:auto;line-height:1.1;padding:20px 30px;border-radius:30px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+/* جوال: المسابقة */
+.sq{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.sq .qt{font-size:21px;font-weight:800;text-align:center;line-height:1.5}
+.qbtn{color:#fff;font-size:20px;min-height:64px;border-radius:16px;text-align:start;display:flex;gap:12px;align-items:center}
+.qbtn b{background:#0003;border-radius:10px;min-width:36px;text-align:center}
+.qbtn:disabled{opacity:.35}.qbtn.mine{opacity:1;box-shadow:0 0 0 4px #ffc53d}
+.tstrip{border-radius:14px;padding:8px 14px;display:flex;justify-content:space-between;font-weight:800}
+.verdict{font-size:30px;font-weight:800;text-align:center}
 @media(max-width:820px){#live{grid-template-columns:minmax(0,1fr)}.qrbox{width:min(100%,70vw)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -146,6 +190,9 @@ header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-conte
   </div>
   <div class="board" id="board">
     <div class="bar">
+      <button id="quizBtn" class="pri" style="background:#c48a00">🏆 مسابقة لغتي</button>
+      <button id="pickBtn">🎯 اختيار عشوائي</button>
+      <button id="resBtn">📊 النتائج</button>
       <button id="reveal" class="pri">👁 اكشف الفرق</button>
       <button id="fill">🔀 وزّع المنتظرين عشوائياً</button>
       <button id="toggleOpen">إيقاف الانضمام</button>
@@ -161,6 +208,8 @@ header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-conte
     <div class="lcols" id="lcols"></div>
   </div>
 </div>
+<div id="ov" class="ov hidden"></div>
+<canvas id="confetti" class="hidden"></canvas>
 
 <!-- ============ جوال الطالب ============ -->
 <div id="stu" class="hidden">
@@ -171,6 +220,125 @@ header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-conte
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
+<script>// بنك أسئلة لغتي الخالدة — الصف الثاني المتوسط — الفصل الدراسي الأول
+// كل سؤال: [نص السؤال, الإجابة الصحيحة, خطأ, خطأ, خطأ]
+const BANK = [
+{u:1, un:'الوحدة الأولى: تقنيات', l:'الهمزة المتوسطة على ياء والمفردة على السطر', q:[
+ ['اختر الكتابة الصحيحة:', 'سُئِلَ', 'سُأِلَ', 'سُؤِلَ', 'سُءِلَ'],
+ ['كُتبت الهمزة على السطر في «تساءَلَ» لأنها:', 'مفتوحة بعد ألف ساكنة', 'مكسورة بعد فتح', 'ساكنة بعد كسر', 'مضمومة بعد ضم'],
+ ['كُتبت الهمزة على نبرة في «بِئْر» لأنها:', 'ساكنة بعد كسر', 'مفتوحة بعد ضم', 'مضمومة بعد فتح', 'مفتوحة بعد ألف'],
+ ['أي الكلمات التالية همزتها المتوسطة على السطر؟', 'قراءَة', 'فِئة', 'مِئذنة', 'رئيس'],
+ ['اختر الكتابة الصحيحة:', 'هيْئة', 'هيْأة', 'هيْؤة', 'هيْءة'],
+ ['الهمزة في «مُروءَة» على السطر لأنها مفتوحة بعد:', 'واو ساكنة', 'ياء ساكنة', 'كسرة', 'ضمة'],
+ ['اختر الكتابة الصحيحة:', 'يتفاءَلُ', 'يتفائَلُ', 'يتفاأَلُ', 'يتفاؤَلُ'],
+ ['كُتبت الهمزة على نبرة في «مُطمئِنّ» لأنها:', 'مكسورة', 'مفتوحة بعد فتح', 'ساكنة بعد ضم', 'مضمومة بعد فتح'],
+]},
+{u:1, un:'الوحدة الأولى: تقنيات', l:'ظروف الزمان والمكان', q:[
+ ['الظرف في جملة «سافرتُ صباحًا» هو:', 'صباحًا', 'سافر', 'التاء', 'لا يوجد ظرف'],
+ ['نوع الظرف في «جلستُ تحتَ الشجرة»:', 'ظرف مكان', 'ظرف زمان', 'حال', 'مفعول به'],
+ ['الحكم الإعرابي لظرفي الزمان والمكان:', 'النصب', 'الرفع', 'الجر', 'الجزم'],
+ ['أي الكلمات التالية ظرف زمان؟', 'ليلًا', 'أمامَ', 'فوقَ', 'يمينَ'],
+ ['أي الكلمات التالية ظرف مكان؟', 'خلفَ', 'غدًا', 'مساءً', 'ظهرًا'],
+ ['يدل الظرف على:', 'زمان الفعل أو مكانه', 'من قام بالفعل', 'سبب الفعل', 'هيئة الفاعل'],
+ ['الظرف في «أزورُ جدّي يومَ الجمعة» هو:', 'يومَ', 'جدّي', 'الجمعة', 'أزورُ'],
+ ['يُسمّى ظرفا الزمان والمكان:', 'المفعول فيه', 'المفعول به', 'المفعول لأجله', 'المفعول المطلق'],
+]},
+{u:1, un:'الوحدة الأولى: تقنيات', l:'الجملة الخبرية المنفية (الاسمية)', q:[
+ ['أداة النفي في «ليس الطالبُ غائبًا»:', 'ليس', 'الطالب', 'غائبًا', 'لا توجد أداة'],
+ ['أي الجمل التالية جملة اسمية منفية؟', 'ما الكسلُ مفيدًا', 'لم يحضرِ المعلمُ', 'لن أتأخرَ', 'لا تكذبْ'],
+ ['«لا» في جملة «لا كسولَ ناجحٌ» هي:', 'لا النافية للجنس', 'لا الناهية', 'لا النافية للفعل', 'لا الجوابية'],
+ ['حكم الخبر بعد «ليس»:', 'منصوب', 'مرفوع', 'مجرور', 'مجزوم'],
+ ['نفي جملة «العلمُ نافعٌ» بـ«ليس» يكون:', 'ليس العلمُ نافعًا', 'ليس العلمَ نافعٌ', 'ليس العلمُ نافعٌ', 'ليست العلمُ نافعًا'],
+ ['الجملة الخبرية هي التي:', 'تحتمل الصدق والكذب', 'لا تحتمل الصدق والكذب', 'تبدأ بفعل أمر', 'تبدأ باستفهام'],
+ ['أي الأدوات التالية تنفي الجملة الاسمية؟', 'ليس', 'لم', 'لن', 'لمّا'],
+]},
+{u:1, un:'الوحدة الأولى: تقنيات', l:'الفاعل', q:[
+ ['الفاعل في «كتبَ الطالبُ الدرسَ»:', 'الطالبُ', 'الدرسَ', 'كتبَ', 'لا يوجد'],
+ ['علامة رفع الفاعل في «فاز المجتهدون»:', 'الواو', 'الضمة', 'الألف', 'الياء'],
+ ['علامة رفع الفاعل في «نجح الطالبان»:', 'الألف', 'الضمة', 'الواو', 'النون'],
+ ['الفاعل في «حضرْنا مبكرين»:', 'الضمير «نا»', 'مبكرين', 'حضر', 'ضمير مستتر'],
+ ['الفاعل في «الطالبُ يقرأُ»:', 'ضمير مستتر تقديره هو', 'الطالبُ', 'يقرأُ', 'لا يوجد'],
+ ['الحكم الإعرابي للفاعل:', 'مرفوع دائمًا', 'منصوب', 'مجرور', 'مجزوم'],
+ ['إعراب «الدرسَ» في «شرحَ المعلمُ الدرسَ»:', 'مفعول به منصوب', 'فاعل مرفوع', 'نائب فاعل', 'خبر مرفوع'],
+ ['الفاعل اسم مرفوع يدل على:', 'من قام بالفعل', 'من وقع عليه الفعل', 'زمان الفعل', 'مكان الفعل'],
+]},
+{u:2, un:'الوحدة الثانية: نوادر وقيم', l:'رسم الكلمات المنونة تنوين نصب', q:[
+ ['اختر الكتابة الصحيحة:', 'قرأتُ كتابًا', 'قرأتُ كتابً', 'قرأتُ كتابن', 'قرأتُ كتابَنْ'],
+ ['لم تُزَد ألف في «شجرةً» لأنها تنتهي بـ:', 'تاء مربوطة', 'همزة', 'ألف مقصورة', 'ياء'],
+ ['اختر الكتابة الصحيحة:', 'رأيتُ سماءً صافية', 'رأيتُ سماءًا صافية', 'رأيتُ سماءا صافية', 'رأيتُ سمائًا صافية'],
+ ['اختر الكتابة الصحيحة:', 'زرتُ مستشفًى', 'زرتُ مستشفًا', 'زرتُ مستشفيًا', 'زرتُ مستشفاءً'],
+ ['أي الكلمات التالية لا تُزاد فيها ألف عند تنوين النصب؟', 'رحمةً', 'علمًا', 'بيتًا', 'قلمًا'],
+ ['الكتابة الصحيحة لكلمة «مبتدأ» منونة تنوين نصب:', 'مبتدأً', 'مبتدأًا', 'مبتدءًا', 'مبتدئًا'],
+ ['الكتابة الصحيحة لكلمة «جزء» منونة تنوين نصب:', 'جزءًا', 'جزءً', 'جزأً', 'جزئًا'],
+]},
+{u:2, un:'الوحدة الثانية: نوادر وقيم', l:'الأسماء الخمسة', q:[
+ ['أي الكلمات التالية من الأسماء الخمسة؟', 'ذو', 'ابن', 'عمّ', 'خال'],
+ ['تُرفع الأسماء الخمسة بـ:', 'الواو', 'الضمة', 'الألف', 'الياء'],
+ ['علامة نصب «أباك» في «إنّ أباك كريم»:', 'الألف', 'الفتحة', 'الياء', 'الواو'],
+ ['علامة جر «أخيك» في «سلّمتُ على أخيك»:', 'الياء', 'الكسرة', 'الألف', 'الفتحة'],
+ ['اختر الجملة الصحيحة:', 'حضرَ أبو محمدٍ', 'حضرَ أبا محمدٍ', 'حضرَ أبي محمدٍ', 'حضرَ أبوا محمدٍ'],
+ ['لا تُعرب «أخي» في «جاء أخي» بالحروف لأنها:', 'مضافة إلى ياء المتكلم', 'جمع', 'مثنى', 'مُصغّرة'],
+ ['«ذو» من الأسماء الخمسة بمعنى:', 'صاحب', 'ابن', 'أخ', 'الذي'],
+ ['إعراب «ذا» في «احترمْ ذا العلمِ»:', 'مفعول به منصوب بالألف', 'فاعل مرفوع بالواو', 'اسم مجرور بالياء', 'مفعول به منصوب بالفتحة'],
+]},
+{u:2, un:'الوحدة الثانية: نوادر وقيم', l:'الجملة الخبرية المنفية (الفعلية)', q:[
+ ['أداة تنفي الفعل المضارع وتجزمه:', 'لم', 'لن', 'لا', 'ما'],
+ ['أداة تنفي الفعل المضارع وتنصبه:', 'لن', 'لم', 'لا الناهية', 'ليس'],
+ ['نفي «سافرتُ أمسِ» باستخدام «لم»:', 'لم أسافرْ أمسِ', 'لن أسافرَ أمسِ', 'لا أسافرُ أمسِ', 'ليس سافرتُ أمسِ'],
+ ['«لن» تنفي حدوث الفعل في:', 'المستقبل', 'الماضي', 'الماضي والحاضر', 'لا تنفي'],
+ ['علامة جزم «يحضرْ» في «لم يحضرْ»:', 'السكون', 'الفتحة', 'حذف النون', 'حذف حرف العلة'],
+ ['علامة جزم «يكتبوا» في «لم يكتبوا»:', 'حذف النون', 'السكون', 'حذف حرف العلة', 'الفتحة'],
+ ['أي الجمل التالية جملة فعلية منفية؟', 'ما غابَ أحدٌ', 'ليس الجوُّ حارًّا', 'ما العلمُ سهلًا', 'لا كسولَ ناجحٌ'],
+ ['علامة نصب «ينجحَ» في «لن ينجحَ الكسول»:', 'الفتحة', 'السكون', 'الضمة', 'حذف النون'],
+]},
+{u:2, un:'الوحدة الثانية: نوادر وقيم', l:'نائب الفاعل', q:[
+ ['نائب الفاعل في «كُتِبَ الدرسُ»:', 'الدرسُ', 'كُتِبَ', 'ضمير مستتر', 'لا يوجد'],
+ ['إذا حُذف الفاعل حلّ محله غالبًا:', 'المفعول به', 'الخبر', 'الحال', 'الظرف'],
+ ['الفعل الماضي المبني للمجهول من «فَهِمَ»:', 'فُهِمَ', 'فَهَمَ', 'فاهم', 'مفهوم'],
+ ['المضارع المبني للمجهول من «يَكتُبُ»:', 'يُكتَبُ', 'يَكتُبُ', 'يُكتِبُ', 'كَتَبَ'],
+ ['الحكم الإعرابي لنائب الفاعل:', 'مرفوع', 'منصوب', 'مجرور', 'مجزوم'],
+ ['بناء «كرّمَ المديرُ المتفوقين» للمجهول:', 'كُرِّمَ المتفوقون', 'كُرِّمَ المتفوقين', 'كَرَّمَ المتفوقون', 'كُرِّمَ المديرُ'],
+ ['إعراب «الأذانُ» في «سُمِعَ الأذانُ»:', 'نائب فاعل مرفوع', 'فاعل مرفوع', 'مفعول به منصوب', 'مبتدأ مرفوع'],
+]},
+{u:3, un:'الوحدة الثالثة: أعلام سابقون', l:'الهمزة المتطرفة', q:[
+ ['اختر الكتابة الصحيحة:', 'شاطِئ', 'شاطِأ', 'شاطِؤ', 'شاطِء'],
+ ['كُتبت الهمزة على ألف في «بدَأ» لأن ما قبلها:', 'مفتوح', 'مضموم', 'مكسور', 'ساكن'],
+ ['كُتبت الهمزة على واو في «التباطُؤ» لأن ما قبلها:', 'مضموم', 'مفتوح', 'مكسور', 'ساكن'],
+ ['كُتبت الهمزة على السطر في «دِفْء» لأن ما قبلها:', 'ساكن', 'مفتوح', 'مضموم', 'مكسور'],
+ ['اختر الكتابة الصحيحة:', 'يقرَأُ', 'يقرَءُ', 'يقرَئُ', 'يقرَؤُ'],
+ ['تُكتب الهمزة المتطرفة بحسب حركة:', 'الحرف الذي قبلها', 'الهمزة نفسها', 'أول حرف في الكلمة', 'الحرف الذي بعدها'],
+ ['أي الكلمات التالية همزتها المتطرفة على السطر؟', 'سماء', 'لؤلؤ', 'ملجأ', 'قارئ'],
+]},
+{u:3, un:'الوحدة الثالثة: أعلام سابقون', l:'الأفعال الصحيحة والمعتلة', q:[
+ ['نوع الفعل «وَعَدَ»:', 'معتل مثال', 'معتل أجوف', 'معتل ناقص', 'صحيح سالم'],
+ ['نوع الفعل «قالَ»:', 'معتل أجوف', 'معتل مثال', 'معتل ناقص', 'صحيح مضعّف'],
+ ['نوع الفعل «رَمَى»:', 'معتل ناقص', 'معتل أجوف', 'معتل مثال', 'صحيح مهموز'],
+ ['نوع الفعل «كَتَبَ»:', 'صحيح سالم', 'صحيح مهموز', 'معتل ناقص', 'معتل مثال'],
+ ['نوع الفعل «أَخَذَ»:', 'صحيح مهموز', 'صحيح سالم', 'صحيح مضعّف', 'معتل مثال'],
+ ['نوع الفعل «شَدَّ»:', 'صحيح مضعّف', 'صحيح سالم', 'معتل أجوف', 'صحيح مهموز'],
+ ['حروف العلة هي:', 'الألف والواو والياء', 'الهمزة والهاء والياء', 'الألف والنون والتاء', 'الواو والميم والياء'],
+ ['نوع الفعل «وَقَى»:', 'لفيف مفروق', 'لفيف مقرون', 'معتل أجوف', 'صحيح سالم'],
+]},
+{u:3, un:'الوحدة الثالثة: أعلام سابقون', l:'التوكيد', q:[
+ ['نوع التوكيد في «جاء المديرُ نفسُه»:', 'توكيد معنوي', 'توكيد لفظي', 'لا يوجد توكيد', 'نعت'],
+ ['نوع التوكيد في «الصدقَ الصدقَ»:', 'توكيد لفظي', 'توكيد معنوي', 'لا يوجد توكيد', 'بدل'],
+ ['من ألفاظ التوكيد المعنوي:', 'نفس، عين، كل، جميع', 'قد، إنّ، لقد، أنّ', 'لم، لن، ما، لا', 'في، على، من، إلى'],
+ ['إعراب «كلاهما» في «حضر الطالبان كلاهما»:', 'توكيد معنوي', 'فاعل', 'بدل', 'خبر'],
+ ['يتبع التوكيدُ المؤكَّدَ في:', 'إعرابه', 'لا يتبعه', 'النصب دائمًا', 'الجر دائمًا'],
+ ['أداة التوكيد في «قد نجحَ المجتهدُ»:', 'قد', 'نجح', 'المجتهد', 'لا توجد'],
+ ['أداة التوكيد في «إنّ العلمَ نورٌ»:', 'إنّ', 'العلم', 'نور', 'لا توجد'],
+]},
+{u:3, un:'الوحدة الثالثة: أعلام سابقون', l:'المفعول به', q:[
+ ['المفعول به في «قرأ الطالبُ القصةَ»:', 'القصةَ', 'الطالبُ', 'قرأ', 'لا يوجد'],
+ ['الحكم الإعرابي للمفعول به:', 'منصوب', 'مرفوع', 'مجرور', 'مجزوم'],
+ ['علامة نصب «المعلمَين» في «شاهدتُ المعلمَين»:', 'الياء', 'الفتحة', 'الألف', 'الكسرة'],
+ ['علامة نصب «المتفوقاتِ» في «كافأ المعلمُ المتفوقاتِ»:', 'الكسرة', 'الفتحة', 'الياء', 'الألف'],
+ ['المفعول به في «ساعدَني صديقي»:', 'ياء المتكلم في «ساعدني»', 'صديقي', 'ساعدَ', 'نون الوقاية'],
+ ['المفعول به اسم منصوب يدل على:', 'من وقع عليه فعل الفاعل', 'من قام بالفعل', 'زمان الفعل', 'سبب الفعل'],
+ ['علامة نصب «أباك» في «أكرمْ أباك»:', 'الألف', 'الفتحة', 'الياء', 'الواو'],
+]},
+];
+</script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -186,10 +354,11 @@ if (joinId) student(joinId); else teacher();
 function teacher(){
   const KEY='firaq_v2';
   const defTeams = n => PAL.slice(0,n).map((p,i)=>({name:'الفريق '+p[0], c:i}));
-  const mkClass = name => ({id:rid(6), name, students:[], teams:defTeams(4), hide:true, mates:true, auto:false, revealed:false, open:true});
+  const mkClass = name => ({id:rid(6), name, students:[], teams:defTeams(4), scores:[0,0,0,0], hide:true, mates:true, auto:false, revealed:false, open:true});
   let S; try{ S=JSON.parse(ls.get(KEY)); }catch(e){}
   if(!S || !Array.isArray(S.classes)) S={peerId:'firaq-'+rid(10), cur:null, classes:[]};
   if(!S.classes.length){ const c=mkClass('٣/أ — علوم'); S.classes.push(c); S.cur=c.id; }
+  S.classes.forEach(c=>{ if(!Array.isArray(c.scores)) c.scores=[]; while(c.scores.length<c.teams.length) c.scores.push(0); c.scores.length=c.teams.length; });
   const save=()=>ls.set(KEY, JSON.stringify(S));
   const C=()=>S.classes.find(c=>c.id===S.cur) || S.classes[0];
   const baseUrl = location.href.split('?')[0].split('#')[0];
@@ -207,8 +376,8 @@ function teacher(){
     $('#teamNames').innerHTML=c.teams.map((t,i)=>`<div class="tname"><span class="dot" style="background:${PAL[t.c][1]}"></span><input data-t="${i}" value="${esc(t.name)}" aria-label="اسم الفريق"></div>`).join(''); }
   $('#clsName').addEventListener('input',e=>{ C().name=e.target.value.slice(0,60); save(); renderClassSel(); });
   $('#teamNames').addEventListener('input',e=>{ const i=e.target.dataset.t; if(i==null) return; C().teams[i].name=e.target.value.slice(0,40); save(); });
-  $('#tPlus').onclick=()=>{ const c=C(); if(c.teams.length>=PAL.length) return; const used=new Set(c.teams.map(t=>t.c)); const ci=PAL.findIndex((p,i)=>!used.has(i)); c.teams.push({name:'الفريق '+PAL[ci][0], c:ci}); save(); renderTeams(); };
-  $('#tMinus').onclick=()=>{ const c=C(); if(c.teams.length<=2) return; const gone=c.teams.length-1; c.teams.pop(); c.students.forEach(s=>{ if(s.team===gone) s.team=null; }); save(); renderTeams(); };
+  $('#tPlus').onclick=()=>{ const c=C(); if(c.teams.length>=PAL.length) return; const used=new Set(c.teams.map(t=>t.c)); const ci=PAL.findIndex((p,i)=>!used.has(i)); c.teams.push({name:'الفريق '+PAL[ci][0], c:ci}); c.scores.push(0); save(); renderTeams(); };
+  $('#tMinus').onclick=()=>{ const c=C(); if(c.teams.length<=2) return; const gone=c.teams.length-1; c.teams.pop(); c.scores.pop(); c.students.forEach(s=>{ if(s.team===gone) s.team=null; }); save(); renderTeams(); };
   [['Hide','hide'],['Mates','mates'],['Auto','auto']].forEach(([k,f])=>$('#o'+k).onchange=e=>{ C()[f]=e.target.checked; save(); });
   $('#clsSel').onchange=e=>{ S.cur=e.target.value; save(); loadForm(); };
   $('#newCls').onclick=()=>{ const c=mkClass('فصل جديد'); S.classes.push(c); S.cur=c.id; save(); loadForm(); $('#clsName').select(); };
@@ -235,7 +404,7 @@ function teacher(){
     $('#wCount').textContent=wait.length; $('#fill').disabled=!wait.length;
     $('#waitChips').innerHTML = wait.map(chip).join('') || `<span class="empty">${c.students.length?'كل الطلاب موزّعين ✓':'الطلاب يظهرون هنا أول ما يدخلون'}</span>`;
     $('#lcols').innerHTML = c.teams.map((t,i)=>{ const m=c.students.filter(s=>s.team===i);
-      return `<div class="col" data-team="${i}"><h3 style="background:${PAL[t.c][1]};color:${PAL[t.c][2]}"><span>${esc(t.name)}</span><span>${m.length}</span></h3><div class="chips">${m.map(chip).join('')||'<span class="empty">اضغط على طالب ثم على هذا الفريق</span>'}</div></div>`; }).join('');
+      return `<div class="col" data-team="${i}"><h3 style="background:${PAL[t.c][1]};color:${PAL[t.c][2]}"><span>${esc(t.name)} <small style="opacity:.8;font-weight:500">(${m.length})</small></span><span class="sc"><button data-pt="${i}" data-v="-1" aria-label="أنقص نقطة">−</button><span class="pts">${c.scores[i]||0}</span><button data-pt="${i}" data-v="1" aria-label="زد نقطة">+</button></span></h3><div class="chips">${m.map(chip).join('')||'<span class="empty">اضغط على طالب ثم على هذا الفريق</span>'}</div></div>`; }).join('');
     const sel=c.students.find(s=>s.id===selId);
     $('#board').classList.toggle('target',!!sel);
     $('#hint').classList.toggle('hidden',!sel);
@@ -244,6 +413,8 @@ function teacher(){
   function moveTo(id,team){ const s=C().students.find(x=>x.id===id); if(!s) return; s.team = team===''||team==null ? null : +team; selId=null; save(); sync(); }
   const board=$('#board');
   board.addEventListener('click',e=>{
+    const pt=e.target.closest('[data-pt]');
+    if(pt){ const c=C(); const i=+pt.dataset.pt; c.scores[i]=Math.max(0,(c.scores[i]||0)+(+pt.dataset.v)); if(+pt.dataset.v>0) snd('up'); save(); sync(); return; }
     const del=e.target.closest('[data-del]');
     if(del){ const c=C(); c.students=c.students.filter(s=>s.id!==del.dataset.del); if(selId===del.dataset.del) selId=null; save(); sync(); return; }
     const ch=e.target.closest('.chip');
@@ -262,6 +433,129 @@ function teacher(){
   $('#fill').onclick=()=>{ const c=C(); const w=c.students.filter(s=>s.team==null).sort(()=>Math.random()-.5); w.forEach(s=>s.team=smallest(c)); selId=null; save(); sync(); };
   $('#full').onclick=()=>{ try{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); }catch(e){} };
   $('#back').onclick=()=>{ $('#live').classList.add('hidden'); $('#setup').classList.remove('hidden'); loadForm(); };
+
+  /* ---- أصوات ---- */
+  let AC=null;
+  const TUNES={up:[[660,.08],[880,.12]],ok:[[523,.1],[659,.1],[784,.2]],tick:[[1200,.03]],win:[[523,.12],[659,.12],[784,.12],[1047,.4]]};
+  function snd(k){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); let t=AC.currentTime;
+    for(const [f,d] of (TUNES[k]||[])){ const o=AC.createOscillator(), g=AC.createGain(); o.type='triangle'; o.frequency.value=f;
+      g.gain.setValueAtTime(.18,t); g.gain.exponentialRampToValueAtTime(.001,t+d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t+d); t+=d*.9; } }catch(e){} }
+
+  /* ---- احتفال ---- */
+  function confetti(){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; const cv=$('#confetti'); cv.classList.remove('hidden');
+    const W=cv.width=innerWidth, H=cv.height=innerHeight, x=cv.getContext('2d'), cols=PAL.map(p=>p[1]);
+    const P=Array.from({length:170},()=>({x:Math.random()*W,y:-20-Math.random()*H*.6,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6.3,c:cols[Math.floor(Math.random()*cols.length)],s:7+Math.random()*8}));
+    const t0=performance.now();
+    (function f(t){ x.clearRect(0,0,W,H); for(const p of P){ p.x+=p.vx; p.y+=p.vy; p.r+=.1; x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle=p.c; x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); x.restore(); }
+      if(t-t0<3800) requestAnimationFrame(f); else cv.classList.add('hidden'); })(t0); }
+
+  /* ---- الطبقة فوق الشاشة ---- */
+  let OV=null; const ov=$('#ov');
+  function openOv(k){ OV=k; try{ document.activeElement&&document.activeElement.blur(); }catch(e){} ov.classList.remove('hidden'); drawOv(); }
+  function closeOv(){ OV=null; ov.classList.add('hidden'); ov.innerHTML=''; }
+  const teamTag=i=>{ const t=C().teams[i]; return `background:${PAL[t.c][1]};color:${PAL[t.c][2]}`; };
+  function drawOv(){ if(OV==='quiz') drawQuiz(); else if(OV==='pick') drawPick(); else if(OV==='res') drawRes(); }
+  const shuffle=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+
+  /* ---- مسابقة لغتي ---- */
+  let Q=null, qTimer=null, sel;
+  try{ sel=new Set(JSON.parse(ls.get('firaq_qsel'))); }catch(e){}
+  if(!sel || !sel.size) sel=new Set(BANK.map((b,i)=>b.u===1?i:-1).filter(i=>i>=0));
+  let qn=+(ls.get('firaq_qn')||10), qs=+(ls.get('firaq_qs')||20);
+  const avail=()=>{ let n=0; sel.forEach(i=>{ if(BANK[i]) n+=BANK[i].q.length; }); return n; };
+  const livePool=()=>C().students.filter(x=>x.sid&&x.team!=null&&conns.has(x.sid));
+  $('#quizBtn').onclick=()=>{ if(!Q||Q.phase==='end') Q={phase:'setup'}; openOv('quiz'); };
+  function drawQuiz(){ const c=C();
+    if(Q.phase==='setup'){
+      const units=[...new Set(BANK.map(b=>b.u))];
+      ov.innerHTML=`<div class="ovtop"><div class="ovh">🏆 مسابقة لغتي — الصف الثاني المتوسط</div><button data-a="close">✕ إغلاق</button></div>
+      <p style="margin:0;opacity:.8">لغتي الخالدة · الفصل الدراسي الأول · اختر الدروس اللي تبي تراجعها</p>
+      <div class="units">${units.map(u=>{ const L=BANK.map((b,i)=>({b,i})).filter(x=>x.b.u===u);
+        return `<div class="unit"><h4><span>${esc(L[0].b.un)}</span><button data-a="unit" data-u="${u}" style="min-height:32px;padding:2px 12px;font-size:14px">الكل</button></h4>${L.map(x=>`<label><input type="checkbox" data-l="${x.i}" ${sel.has(x.i)?'checked':''}> ${esc(x.b.l)} <span style="opacity:.55;font-size:14px">(${x.b.q.length})</span></label>`).join('')}</div>`; }).join('')}</div>
+      <div class="row" style="gap:16px">
+        <label>عدد الأسئلة <select id="qn">${[5,10,15,20,30].map(v=>`<option ${v===qn?'selected':''}>${v}</option>`).join('')}</select></label>
+        <label>وقت السؤال <select id="qs">${[10,15,20,30,45,60].map(v=>`<option value="${v}" ${v===qs?'selected':''}>${v} ثانية</option>`).join('')}</select></label>
+        <span class="tag" id="qav">${avail()} سؤال متاح</span>
+        <span class="tag">${livePool().length} طالب جاهز</span>
+        <button class="pri big" data-a="start" ${avail()?'':'disabled'}>ابدأ المسابقة ←</button>
+      </div>
+      <p style="opacity:.7;font-size:15px">كل طالب يجاوب من جواله. نقاط الفريق في كل سؤال = نسبة إجابات أعضائه الصحيحة × 10، فالفرق تتنافس بعدل حتى لو اختلف عددها. اضغط Enter للتنقل بين الأسئلة.</p>`;
+      return; }
+    if(Q.phase==='end'||!Q.list[Q.i]){ OV='res'; drawRes(); return; }
+    const it=Q.list[Q.i], rev=Q.phase==='r', left=Math.max(0,Q.end-Date.now()), secs=Math.ceil(left/1000);
+    const counts=[0,0,0,0]; Object.values(Q.ans).forEach(v=>counts[v]++);
+    ov.innerHTML=`<div class="ovtop"><span class="tag">سؤال ${Q.i+1} من ${Q.list.length} · ${esc(it.l)}</span>
+      ${rev?'':`<div class="clock ${secs<=5?'low':''}" style="--p:${(left/(Q.secs*10)).toFixed(1)}%"><span>${secs}</span></div>`}
+      <div class="row"><span class="tag">أجاب ${Object.keys(Q.ans).length} من ${livePool().length}</span>
+      ${rev?`<button class="pri" data-a="next">${Q.i+1<Q.list.length?'السؤال التالي ←':'النتيجة النهائية 🏆'}</button>`:`<button data-a="reveal">أظهر الإجابة</button>`}
+      <button data-a="stop">إنهاء</button></div></div>
+      <div class="qtext">${esc(it.q)}</div>
+      <div class="qgrid">${it.o.map((o,k)=>`<div class="opt o${k} ${rev?(k===it.k?'ok':'dim'):''}"><b>${'أبجد'[k]}</b><span>${esc(o)}</span>${rev?`<span class="n">${counts[k]} ✋</span>`:''}</div>`).join('')}</div>
+      ${rev?`<div class="trow">${c.teams.map((t,i)=>{ const st=Q.stat[i]||{ok:0,n:0}; return `<div class="tres" style="${teamTag(i)}">${esc(t.name)} +${Q.gain[i]||0}<small>${st.ok} من ${st.n} صح · المجموع ${c.scores[i]||0}</small></div>`; }).join('')}</div>`:''}`;
+  }
+  function startQuiz(){ const c=C(); let all=[];
+    sel.forEach(i=>{ const b=BANK[i]; if(b) b.q.forEach(x=>all.push({l:b.l,x})); });
+    all=shuffle(all).slice(0,qn);
+    Q={phase:'q', i:-1, secs:qs, ans:{}, gain:{}, stat:{}, list:all.map(({l,x})=>{ const o=shuffle(x.slice(1).map((t,j)=>({t,ok:j===0}))); return {l, q:x[0], o:o.map(y=>y.t), k:o.findIndex(y=>y.ok)}; })};
+    if(c.hide && !c.revealed){ c.revealed=true; save(); }
+    nextQ(); }
+  function nextQ(){ clearInterval(qTimer); Q.i++;
+    if(Q.i>=Q.list.length){ Q.phase='end'; sync(); snd('win'); confetti(); OV='res'; drawOv(); return; }
+    Q.phase='q'; Q.ans={}; Q.gain={}; Q.stat={}; Q.end=Date.now()+Q.secs*1000; sync(); drawOv();
+    let lastS=-1;
+    qTimer=setInterval(()=>{ if(!Q||Q.phase!=='q'){ clearInterval(qTimer); return; }
+      const left=Q.end-Date.now(), s=Math.ceil(left/1000);
+      if(s!==lastS){ lastS=s; if(s<=5&&s>0) snd('tick'); if(OV==='quiz') drawOv(); }
+      if(left<=0) revealQ(); },200); }
+  function revealQ(){ if(!Q||Q.phase!=='q') return; clearInterval(qTimer); const c=C(), it=Q.list[Q.i];
+    c.teams.forEach((t,i)=>{ const mem=c.students.filter(s=>s.team===i&&s.sid&&(conns.has(s.sid)||(s.sid in Q.ans)));
+      const ok=mem.filter(s=>Q.ans[s.sid]===it.k).length, g=mem.length?Math.round(10*ok/mem.length):0;
+      Q.stat[i]={ok,n:mem.length}; Q.gain[i]=g; c.scores[i]=(c.scores[i]||0)+g; });
+    Q.phase='r'; save(); snd('ok'); sync(); drawOv(); }
+  function stopQuiz(){ clearInterval(qTimer); Q=null; closeOv(); sync(); }
+
+  /* ---- اختيار عشوائي ---- */
+  let pickId=null, pickShow=null, pickAnim=null;
+  $('#pickBtn').onclick=()=>{ openOv('pick'); doPick(); };
+  function drawPick(){ const c=C(), s=c.students.find(x=>x.id===pickShow);
+    ov.innerHTML=`<div class="ovtop"><div class="ovh">🎯 اختيار عشوائي</div><div class="row"><button class="pri" data-a="pick">اختر غيره</button><button data-a="close">✕ إغلاق</button></div></div>
+      ${s?`<div class="pickname" style="${s.team!=null?teamTag(s.team):'background:#2a2e36'}">${esc(s.name)}${s.team!=null?`<div style="font-size:.3em;font-weight:500;margin-top:10px">${esc(c.teams[s.team].name)}</div>`:''}</div>`
+        :'<div class="pickname" style="font-size:40px">ما فيه طلاب منضمين بعد</div>'}`; }
+  function doPick(){ const pool=C().students.filter(s=>s.sid); clearInterval(pickAnim);
+    if(!pool.length){ pickShow=null; drawOv(); return; }
+    pickId=null; sync(); let n=0; const total=16+Math.floor(Math.random()*8);
+    pickAnim=setInterval(()=>{ pickShow=pool[Math.floor(Math.random()*pool.length)].id; snd('tick'); drawOv();
+      if(++n>=total){ clearInterval(pickAnim); pickId=pickShow; snd('ok'); sync(); } },90); }
+
+  /* ---- النتائج ---- */
+  $('#resBtn').onclick=()=>openOv('res');
+  function drawRes(){ const c=C(), fin=Q&&Q.phase==='end';
+    const order=c.teams.map((t,i)=>({t,i,s:c.scores[i]||0})).sort((a,b)=>b.s-a.s), max=Math.max(1,...order.map(o=>o.s));
+    const medal=(r,s)=>s>0&&r<3?['🥇','🥈','🥉'][r]:r+1;
+    const tie=order.length>1&&order[0].s===order[1].s;
+    ov.innerHTML=`<div class="ovtop"><div class="ovh">${fin?'🏆 انتهت المسابقة!':'📊 نتائج الفرق'}</div><div class="row"><button data-a="copy">📋 نسخ النتائج</button><button data-a="reset">تصفير النقاط</button><button data-a="close">✕ إغلاق</button></div></div>
+      <div class="board2">${order.map((o,r)=>`<div class="brow"><span>${medal(r,o.s)}</span><div class="bar" style="${teamTag(o.i)};width:${Math.max(14,o.s/max*100)}%">${esc(o.t.name)}</div><span class="num">${o.s}</span></div>`).join('')}</div>
+      ${order[0].s>0?`<p style="text-align:center;font-size:clamp(24px,2.6vw,36px);font-weight:800">${tie?'تعادل في الصدارة! 🤝':'الفائز: '+esc(order[0].t.name)+' 🎉'}</p>`:''}`; }
+  function resultsText(){ const c=C(); const d=new Date().toLocaleDateString('ar-SA');
+    return [`نتائج ${c.name} — ${d}`, ...c.teams.map((t,i)=>`${t.name}: ${c.scores[i]||0} نقطة — ${c.students.filter(s=>s.team===i).map(s=>s.name).join('، ')||'—'}`)].join('\n'); }
+
+  ov.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b) return; const a=b.dataset.a, c=C();
+    if(a==='close'){ clearInterval(pickAnim); if(OV==='pick'){ pickId=null; } if(Q&&(Q.phase==='setup'||Q.phase==='end')) Q=null; closeOv(); sync(); return; }
+    if(a==='unit'){ const ids=BANK.map((x,i)=>x.u===+b.dataset.u?i:-1).filter(i=>i>=0); const all=ids.every(i=>sel.has(i)); ids.forEach(i=>all?sel.delete(i):sel.add(i)); ls.set('firaq_qsel',JSON.stringify([...sel])); drawOv(); return; }
+    if(a==='start'){ if(avail()) startQuiz(); return; }
+    if(a==='reveal'){ revealQ(); return; }
+    if(a==='next'){ nextQ(); return; }
+    if(a==='stop'){ stopQuiz(); return; }
+    if(a==='pick'){ doPick(); return; }
+    if(a==='reset'){ if(!b.dataset.sure){ b.dataset.sure='1'; b.textContent='متأكد؟ اضغط مرة ثانية'; b.style.background='#c62f35'; return; }
+      c.scores=c.teams.map(()=>0); save(); sync(); drawOv(); return; }
+    if(a==='copy'){ const txt=resultsText(); try{ navigator.clipboard.writeText(txt).then(()=>{ b.textContent='تم النسخ ✓'; },()=>{ b.textContent='تعذّر النسخ'; }); }catch(x){ b.textContent='تعذّر النسخ'; } return; }
+  });
+  ov.addEventListener('change',e=>{ const t=e.target;
+    if(t.dataset.l!=null){ const i=+t.dataset.l; t.checked?sel.add(i):sel.delete(i); ls.set('firaq_qsel',JSON.stringify([...sel])); const q=$('#qav'); if(q) q.textContent=avail()+' سؤال متاح'; const st=ov.querySelector('[data-a="start"]'); if(st) st.disabled=!avail(); }
+    if(t.id==='qn'){ qn=+t.value; ls.set('firaq_qn',qn); }
+    if(t.id==='qs'){ qs=+t.value; ls.set('firaq_qs',qs); } });
+  document.addEventListener('keydown',e=>{ if(OV!=='quiz'||!Q) return; if(e.key==='Enter'||e.key==='ArrowLeft'||e.key==='PageDown'){ e.preventDefault(); if(Q.phase==='q') revealQ(); else if(Q.phase==='r') nextQ(); } if(e.key==='Escape' && Q.phase==='setup'){ Q=null; closeOv(); } });
 
   /* ---- الاتصال ---- */
   let peer=null, tries=0; const conns=new Map();
@@ -285,8 +579,13 @@ function teacher(){
   function msgFor(sid){ const c=C(); const st=c.students.find(s=>s.sid===sid);
     if(!st) return {t:'join', cls:c.name, open:c.open};
     const t=st.team!=null?c.teams[st.team]:null; const vis=!!t && (!c.hide||c.revealed);
-    return {t:'me', cls:c.name, name:st.name, vis, team: vis?{name:t.name,bg:PAL[t.c][1],ink:PAL[t.c][2]}:null,
-      mates: vis&&c.mates ? c.students.filter(x=>x!==st&&x.team===st.team).map(x=>x.name):[] }; }
+    const m={t:'me', cls:c.name, name:st.name, vis, team: vis?{name:t.name,bg:PAL[t.c][1],ink:PAL[t.c][2]}:null,
+      mates: vis&&c.mates ? c.students.filter(x=>x!==st&&x.team===st.team).map(x=>x.name):[], picked: pickId===st.id };
+    if(vis){ m.score=c.scores[st.team]||0; m.rank=1+c.scores.filter(v=>v>m.score).length; m.nt=c.teams.length; m.fin=!!(Q&&Q.phase==='end'); }
+    if(Q && vis && (Q.phase==='q'||Q.phase==='r')){ const it=Q.list[Q.i];
+      m.quiz={phase:Q.phase, n:Q.i+1, total:Q.list.length, q:it.q, opts:it.o, my:(sid in Q.ans)?Q.ans[sid]:null,
+        left: Q.phase==='q'? Math.max(0,Q.end-Date.now()):0, correct: Q.phase==='r'?it.k:null, gained: Q.phase==='r'?(Q.gain[st.team]||0):null }; }
+    return m; }
   function send(conn,m){ try{ if(conn.open) conn.send(m); }catch(e){} }
   function sync(){ renderLive(); for(const [sid,conn] of conns) send(conn,msgFor(sid)); }
   function handle(conn,d){ if(!d||typeof d!=='object') return; const c=C();
@@ -300,6 +599,10 @@ function teacher(){
       let s=c.students.find(x=>x.sid===sid);
       if(s) s.name=name; else { s={id:rid(8), sid, name, team:c.auto?smallest(c):null}; c.students.push(s); fresh.add(s.id); }
       save(); sync(); return; }
+    if(d.t==='ans' && Q && Q.phase==='q' && d.qi===Q.i && Number.isInteger(d.c) && d.c>=0 && d.c<4){
+      const st=c.students.find(x=>x.sid===sid); if(!st||st.team==null||(sid in Q.ans)) return;
+      Q.ans[sid]=d.c; send(conn,msgFor(sid)); drawOv();
+      if(Object.keys(Q.ans).length>=livePool().length) revealQ(); return; }
     if(d.t==='leave'){ c.students=c.students.filter(s=>s.sid!==sid); save(); sync(); }
   }
   loadForm(); $('#setup').classList.remove('hidden');
@@ -339,12 +642,39 @@ function student(host){
       ls.set('firaq_name',v); const b=$('#sgo'); b.disabled=true; b.textContent= ready?'جارٍ الدخول…':'جارٍ الاتصال بشاشة المعلم…';
       pending={t:'name',name:v}; if(ready) sendM(pending); };
   }
+  let qTick=null, wasPicked=false;
+  function quizView(m){ const z=m.quiz;
+    const strip=`<div class="tstrip" style="background:${esc(m.team.bg)};color:${esc(m.team.ink)}"><span>${esc(m.team.name)}</span><span>${m.score} نقطة · المركز ${m.rank}</span></div>`;
+    const btns=z.opts.map((o,k)=>`<button class="qbtn o${k}${z.my===k?' mine':''}" data-k="${k}" ${z.my!=null||z.phase!=='q'?'disabled':''}><b>${'أبجد'[k]}</b><span>${esc(o)}</span></button>`).join('');
+    if(z.phase==='q'){
+      const end=Date.now()+z.left;
+      body.innerHTML=`<div class="sq">${strip}<div class="row" style="justify-content:space-between"><span class="note">سؤال ${z.n} من ${z.total}</span><b id="sleft" style="font-size:22px"></b></div>
+        <div class="qt">${esc(z.q)}</div>${btns}<div class="center" style="padding:8px">${z.my!=null?'تم إرسال إجابتك ✓ انتظر النتيجة…':''}</div></div>`;
+      const tick=()=>{ const s=Math.max(0,Math.ceil((end-Date.now())/1000)); const el=$('#sleft'); if(el) el.textContent='⏱ '+s; if(s<=0){ clearInterval(qTick); body.querySelectorAll('.qbtn').forEach(b=>b.disabled=true); } };
+      tick(); qTick=setInterval(tick,250);
+      body.querySelectorAll('.qbtn').forEach(b=>b.onclick=()=>{ const k=+b.dataset.k; body.querySelectorAll('.qbtn').forEach(x=>x.disabled=true); b.classList.add('mine'); sendM({t:'ans',qi:z.n-1,c:k}); try{ navigator.vibrate&&navigator.vibrate(30); }catch(x){} });
+    } else {
+      const ok=z.my===z.correct, none=z.my==null;
+      body.innerHTML=`<div class="sq">${strip}<div class="verdict" style="margin-top:20px">${none?'⏰ ما جاوبت':ok?'✅ إجابة صحيحة!':'❌ إجابة خاطئة'}</div>
+        <p style="text-align:center;font-size:18px">الإجابة الصحيحة: <b>${esc(z.opts[z.correct])}</b></p>
+        <div class="verdict" style="font-size:24px">فريقك +${z.gained} نقطة</div><p class="note" style="text-align:center">انتظر السؤال التالي…</p></div>`;
+      try{ navigator.vibrate&&navigator.vibrate(ok?[60,40,60]:200); }catch(x){}
+    }
+  }
   function render(){ const m=last; if(!m) return;
     $('#sCls').textContent=m.cls||'فِرَق الفصل';
     document.body.style.background=''; document.body.style.color='';
+    clearInterval(qTick);
     if(m.t==='me'){
+      if(m.picked && !wasPicked){ try{ navigator.vibrate&&navigator.vibrate([200,100,200]); }catch(x){} }
+      wasPicked=!!m.picked;
+      if(m.vis && m.team && m.quiz){ quizView(m); return; }
       if(m.vis && m.team){ document.body.style.background=m.team.bg; document.body.style.color=m.team.ink;
-        body.innerHTML=`<div class="teamcard" style="background:${esc(m.team.bg)};color:${esc(m.team.ink)}"><div class="you">${esc(m.name)}، فريقك هو</div><div class="tn">${esc(m.team.name)}</div>${m.mates.length?`<div class="you">زملاؤك في الفريق</div><ul>${m.mates.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}</div>`;
+        body.innerHTML=`<div class="teamcard" style="background:${esc(m.team.bg)};color:${esc(m.team.ink)}">
+          ${m.picked?'<div style="background:#fff;color:#1b1d21;border-radius:16px;padding:10px 20px;font-size:26px;font-weight:800;margin-bottom:10px">🎯 تم اختيارك!</div>':''}
+          <div class="you">${esc(m.name)}، فريقك هو</div><div class="tn">${esc(m.team.name)}</div>
+          <div class="you" style="font-weight:800;font-size:22px">${m.score} نقطة · المركز ${m.rank} من ${m.nt}${m.fin&&m.rank===1&&m.score>0?' 🏆':''}</div>
+          ${m.mates.length?`<div class="you">زملاؤك في الفريق</div><ul>${m.mates.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}</div>`;
       } else {
         body.innerHTML=`<div class="center"><div class="spin"></div><div style="font-size:24px;font-weight:800">أهلاً ${esc(m.name)} ✓</div><p>دخلت بنجاح. انتظر حتى يوزّعك المعلم على فريق…</p><button id="chg">عدّل اسمي</button></div>`;
         $('#chg').onclick=()=>{ draft=m.name; sendM({t:'leave'}); };
