@@ -162,24 +162,11 @@ header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-conte
 <!-- ============ تجهيز المعلم ============ -->
 <div id="setup" class="wrap hidden">
   <header class="top">
-    <div class="brand"><div class="mark" aria-hidden="true">ف</div><div class="logo">فِرَق الفصل<small>جهّز الفرق، اعرض الباركود، الطلاب يكتبون أسماءهم وأنت توزّعهم</small></div></div>
-    <div class="row">
-      <select id="clsSel" aria-label="اختر الفصل"></select>
-      <button id="newCls">+ فصل جديد</button>
-      <button id="delCls">حذف</button>
-    </div>
+    <div class="brand"><div class="mark" aria-hidden="true">ف</div><div class="logo">فِرَق لغتي<small>لغتي الخالدة · الصف الثاني المتوسط</small></div></div>
   </header>
 
   <div id="fileWarn" class="warn hidden"><b>الملف مفتوح من جهازك مباشرة</b>
     جوالات الطلاب تحتاج رابط إنترنت. افتح <span dir="ltr">app.netlify.com/drop</span> واسحب هذا الملف إليه، ثم افتح التطبيق من الرابط الذي يعطيك إياه.</div>
-
-  <div id="delAsk" class="warn hidden"><b>حذف الفصل؟</b>سيُحذف الفصل وفرقه من هذا الجهاز.
-    <div class="row" style="margin-top:10px"><button id="delYes" class="pri" style="background:#c62f35">نعم، احذف</button><button id="delNo">تراجع</button></div></div>
-
-  <section class="card">
-    <h2>الفصل</h2>
-    <input id="clsName" style="width:100%" placeholder="اسم الفصل، مثل: ٣/أ علوم">
-  </section>
 
   <section class="card">
     <h2>الفرق</h2>
@@ -382,10 +369,12 @@ function teacher(){
   const mkClass = name => ({id:rid(6), name, students:[], teams:defTeams(4), scores:[0,0,0,0], hide:true, mates:true, auto:false, revealed:false, open:true});
   let S; try{ S=JSON.parse(ls.get(KEY)); }catch(e){}
   if(!S || !Array.isArray(S.classes)) S={peerId:'firaq-'+rid(10), cur:null, classes:[]};
-  if(!S.classes.length){ const c=mkClass('٣/أ — علوم'); S.classes.push(c); S.cur=c.id; }
+  if(!S.classes.length){ const c=mkClass('لغتي الخالدة'); S.classes.push(c); S.cur=c.id; }
   S.classes.forEach(c=>{ if(!Array.isArray(c.scores)) c.scores=[]; while(c.scores.length<c.teams.length) c.scores.push(0); c.scores.length=c.teams.length; });
   const save=()=>ls.set(KEY, JSON.stringify(S));
-  const C=()=>S.classes.find(c=>c.id===S.cur) || S.classes[0];
+  const CLS='لغتي الخالدة';
+  { const c0=S.classes.find(c=>c.id===S.cur)||S.classes[0]; S.classes=[c0]; S.cur=c0.id; c0.name=CLS; }
+  const C=()=>S.classes[0];
   const baseUrl = location.href.split('?')[0].split('#')[0];
   const joinUrl = () => baseUrl + '?join=' + encodeURIComponent(S.peerId);
   if(!/^https?:$/.test(location.protocol)) $('#fileWarn').classList.remove('hidden');
@@ -394,21 +383,14 @@ function teacher(){
     const m=Math.min(...cnt); const o=cnt.map((v,i)=>v===m?i:-1).filter(i=>i>=0); return o[Math.floor(Math.random()*o.length)]; };
 
   /* ---- التجهيز ---- */
-  function renderClassSel(){ $('#clsSel').innerHTML=S.classes.map(c=>`<option value="${esc(c.id)}" ${c.id===S.cur?'selected':''}>${esc(c.name||'بدون اسم')}</option>`).join(''); }
-  function loadForm(){ const c=C(); S.cur=c.id; $('#clsName').value=c.name;
-    $('#oHide').checked=c.hide; $('#oMates').checked=c.mates; $('#oAuto').checked=c.auto; renderClassSel(); renderTeams(); }
+  function loadForm(){ const c=C(); S.cur=c.id;
+    $('#oHide').checked=c.hide; $('#oMates').checked=c.mates; $('#oAuto').checked=c.auto; renderTeams(); }
   function renderTeams(){ const c=C(); $('#tNum').textContent=c.teams.length;
     $('#teamNames').innerHTML=c.teams.map((t,i)=>`<div class="tname"><span class="dot" style="background:${PAL[t.c][1]}"></span><input data-t="${i}" value="${esc(t.name)}" aria-label="اسم الفريق"></div>`).join(''); }
-  $('#clsName').addEventListener('input',e=>{ C().name=e.target.value.slice(0,60); save(); renderClassSel(); });
   $('#teamNames').addEventListener('input',e=>{ const i=e.target.dataset.t; if(i==null) return; C().teams[i].name=e.target.value.slice(0,40); save(); });
   $('#tPlus').onclick=()=>{ const c=C(); if(c.teams.length>=PAL.length) return; const used=new Set(c.teams.map(t=>t.c)); const ci=PAL.findIndex((p,i)=>!used.has(i)); c.teams.push({name:'الفريق '+PAL[ci][0], c:ci}); c.scores.push(0); save(); renderTeams(); };
   $('#tMinus').onclick=()=>{ const c=C(); if(c.teams.length<=2) return; const gone=c.teams.length-1; c.teams.pop(); c.scores.pop(); c.students.forEach(s=>{ if(s.team===gone) s.team=null; }); save(); renderTeams(); };
   [['Hide','hide'],['Mates','mates'],['Auto','auto']].forEach(([k,f])=>$('#o'+k).onchange=e=>{ C()[f]=e.target.checked; save(); });
-  $('#clsSel').onchange=e=>{ S.cur=e.target.value; save(); loadForm(); };
-  $('#newCls').onclick=()=>{ const c=mkClass('فصل جديد'); S.classes.push(c); S.cur=c.id; save(); loadForm(); $('#clsName').select(); };
-  $('#delCls').onclick=()=>$('#delAsk').classList.remove('hidden');
-  $('#delNo').onclick=()=>$('#delAsk').classList.add('hidden');
-  $('#delYes').onclick=()=>{ S.classes=S.classes.filter(c=>c.id!==S.cur); if(!S.classes.length) S.classes.push(mkClass('فصل جديد')); S.cur=S.classes[0].id; save(); $('#delAsk').classList.add('hidden'); loadForm(); };
   $('#go').onclick=()=>{ const c=C(); if($('#oFresh').checked){ c.students=[]; c.revealed=false; } c.open=true; save(); showLive(); };
 
   /* ---- شاشة العرض ---- */
