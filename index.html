@@ -7,130 +7,151 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://0.peerjs.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15171a);--card:light-dark(#fff,#1f2226);--ink:light-dark(#1b1d21,#eef0f2);--mute:light-dark(#6b6f76,#9aa0a8);--line:light-dark(#e3ded3,#30343a);--acc:#1f6f5c;--acc2:light-dark(#e7f2ee,#1c3530)}
+/* VOICE: مرح ومرتب · IDEA: بلاطات ملونة لكل فريق · COLOUR: خلفية رمادية فاتحة، حبر كحلي، مرجاني للإجراء الأهم · TYPE: Readex Pro · LAYOUT: شريط أدوات جانبي + بطاقات + بلاطات */
+:root{color-scheme:light;--bg:#eef0f6;--card:#fff;--ink:#1a1c2e;--mute:#555a75;--line:#d6d9e6;--acc:#ff6b4a;--acc2:#e4e6f0;--rail2:#2a2d45}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Readex Pro",Tajawal,"Segoe UI",Tahoma,sans-serif}
 button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px;font-weight:700;background:var(--acc2);color:var(--ink)}
-button.pri{background:var(--acc);color:#fff}
-button.big{font-size:20px;padding:14px 28px;min-height:60px}
-button:disabled{opacity:.5;cursor:default}
-button:focus-visible,input:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
-input,select{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;font-size:16px}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;font-weight:500;background:var(--acc2);color:var(--ink)}
+button.pri{background:var(--ink);color:#fff}
+button.hot{background:var(--acc);color:#fff}
+button.big{font-size:20px;padding:14px 28px;min-height:60px;font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px;min-height:44px;font-size:16px}
 .hidden{display:none!important}
-.wrap{max-width:900px;margin:0 auto;padding:20px max(4vw,14px) 40px}
+.wrap{max-width:920px;margin:0 auto;padding:22px max(4vw,14px) 40px}
 header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
-.logo{font-size:30px;font-weight:800}
-.logo small{display:block;font-size:15px;font-weight:500;color:var(--mute)}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:52px;height:52px;border-radius:16px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:24px;flex:none}
+.logo{font-size:28px;font-weight:700;line-height:1.2}
+.logo small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
-.card h2{margin:0 0 4px;font-size:21px}
+.card{background:var(--card);border-radius:22px;padding:20px 22px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:21px;font-weight:700}
 .card p.h{margin:0 0 14px;color:var(--mute);font-size:15px}
 .note{font-size:14px;color:var(--mute)}
 .teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:14px}
 .tname{display:flex;gap:8px;align-items:center}
 .tname input{flex:1}
-.dot{width:24px;height:24px;border-radius:50%;flex:none}
+.dot{width:26px;height:26px;border-radius:9px;flex:none}
 .opts label{display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer}
-.opts input,.launch input{min-height:auto;width:20px;height:20px}
+.opts input,.launch input{min-height:auto;width:20px;height:20px;accent-color:var(--acc)}
 .stepper{display:flex;align-items:center;gap:6px}
 .stepper b{font-size:26px;width:40px;text-align:center}
-.launch{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:18px;padding:14px 18px}
+.launch{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border-radius:22px;padding:14px 18px}
 .launch label{display:flex;gap:8px;align-items:center}
-.warn{background:#fff4d6;color:#4a3500;border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:15px}
+.launch .pri{background:var(--acc)}
+.warn{background:#fff1dc;color:#4a3500;border-radius:16px;padding:14px 16px;margin-bottom:16px;font-size:15px}
 .warn b{display:block;font-size:17px}
 /* شاشة العرض */
-#live{min-height:100vh;display:grid;grid-template-columns:minmax(280px,34%) minmax(0,1fr)}
-.qrside{background:var(--acc);color:#fff;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
-.qrside h1{margin:0;font-size:clamp(24px,3vw,40px);line-height:1.1}
-.qrbox{background:#fff;padding:14px;border-radius:22px;width:min(100%,52vh);aspect-ratio:1}
+#live{min-height:100vh;display:flex}
+.rail{width:104px;flex:none;background:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0;position:sticky;top:0;height:100vh;overflow-y:auto}
+.rail .mark{margin-bottom:12px}
+.rail button{width:88px;min-height:70px;flex:none;border-radius:14px;background:var(--rail2);color:#e8e9f3;font-size:13px;line-height:1.3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 4px}
+.rail button.hot{background:var(--acc);color:#fff}
+.rail button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.board{flex:1;min-width:0;padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.top2{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+.info{flex:1 1 420px;background:var(--card);border-radius:22px;padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.info h1{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.2;font-weight:700}
+.qrside{background:var(--card);border-radius:22px;padding:14px 18px;display:flex;align-items:center;gap:18px;cursor:zoom-in;flex:none}
+.qrbox{width:clamp(160px,30vh,280px);aspect-ratio:1;flex:none}
 .qrbox svg{width:100%;height:100%;display:block}
-.qrside .link{direction:ltr;font-size:13px;opacity:.85;word-break:break-all}
-.count{font-size:clamp(38px,4.5vw,64px);font-weight:800;line-height:1}
-.count small{font-size:19px;font-weight:500;opacity:.85}
-.closed .qrbox{opacity:.15}
-.board{padding:20px;display:flex;flex-direction:column;gap:14px}
-.bar{display:flex;flex-wrap:wrap;gap:8px}
-.hint{background:#fff4d6;color:#4a3500;border-radius:12px;padding:8px 14px;font-weight:700}
-.wait{border:2.5px dashed var(--line);border-radius:16px;padding:12px;min-height:90px;background:var(--card)}
-.wait h3{margin:0 0 8px;font-size:18px;display:flex;justify-content:space-between}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1.5px solid var(--line);border-radius:99px;padding:4px 6px 4px 14px;font-weight:700;font-size:17px;min-height:42px;cursor:grab;user-select:none}
-.chip.sel{outline:3px solid #f5a623;background:#fff4d6;color:#1b1d21}
-.chip .x{background:none;min-height:30px;width:30px;padding:0;border-radius:50%;color:var(--mute);font-weight:500}
+.qmeta{text-align:center;display:flex;flex-direction:column;gap:4px;max-width:160px}
+.count{font-size:clamp(40px,4.5vw,60px);font-weight:700;line-height:1}
+.count small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+.qrside .link{direction:ltr;font-size:11px;color:var(--mute);word-break:break-all}
+.closed .qrbox{opacity:.12}
+.bigqr .qrside{position:fixed;inset:0;z-index:40;border-radius:0;flex-direction:column;justify-content:center;cursor:zoom-out}
+.bigqr .qrbox{width:min(68vh,80vw)}
+.bigqr .qmeta{max-width:none}
+.hint{background:#fff1dc;color:#4a3500;border-radius:12px;padding:8px 14px;font-weight:700}
+.wait{border:2px dashed var(--line);border-radius:16px;padding:10px 12px;min-height:70px;background:#f6f7fb}
+.wait h3{margin:0 0 6px;font-size:15px;font-weight:500;color:var(--mute);display:flex;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:2px;background:var(--acc2);border-radius:99px;padding:3px 4px 3px 14px;font-weight:500;font-size:16px;min-height:38px;cursor:grab;user-select:none}
+.chip.sel{outline:3px solid var(--acc);outline-offset:1px}
+.chip .x{background:none;min-height:30px;width:30px;padding:0;border-radius:50%;color:inherit;opacity:.6;font-weight:400}
 .chip.new{animation:pop .6s}
-@keyframes pop{0%{transform:scale(.7);background:#30a46c66}100%{transform:none}}
-.lcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-content:start}
-.col{border-radius:16px;overflow:hidden;background:var(--card);border:2px solid var(--line);min-height:150px;cursor:pointer;transition:transform .15s}
-.col h3{margin:0;padding:10px 14px;font-size:19px;display:flex;justify-content:space-between}
-.col .chips{padding:10px}
-.col .chip{background:var(--card)}
-.target .col,.target .wait{border-color:#f5a623;border-style:solid}
-.col.over,.wait.over{transform:scale(1.02);box-shadow:0 0 0 4px #f5a62388}
-.empty{color:var(--mute);font-size:15px;padding:4px}
+@keyframes pop{0%{transform:scale(.7)}100%{transform:none}}
+.lcols{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:stretch}
+.col{border-radius:22px;padding:14px 18px;display:flex;flex-direction:column;gap:8px;min-height:150px;cursor:pointer;transition:transform .15s}
+.col .th{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.col .tn{font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.2}
+.col .tn small{font-weight:400;opacity:.8;font-size:.65em}
+.col .chip{background:#ffffff38;color:inherit}
+.target .col{outline:3px dashed var(--ink);outline-offset:3px}
+.target .wait{border-color:var(--acc);border-style:solid}
+.col.over,.wait.over{transform:scale(1.02)}
+.empty{opacity:.7;font-size:15px;padding:4px}
 /* الطالب */
 #stu{min-height:100vh;display:flex;flex-direction:column}
-.shead{padding:20px 18px 6px;text-align:center}
-.shead .cls{font-weight:800;font-size:22px}
-.sbody{flex:1;padding:8px 18px 30px;max-width:480px;width:100%;margin:0 auto}
-.joinf{display:flex;flex-direction:column;gap:12px;margin-top:30px}
-.joinf input{font-size:22px;min-height:60px;text-align:center}
+.shead{padding:22px 20px 6px;display:flex;align-items:center;gap:12px;max-width:480px;width:100%;margin:0 auto}
+.shead .mark{width:46px;height:46px;font-size:21px;border-radius:14px}
+.shead .cls{font-weight:700;font-size:19px;line-height:1.3}
+.sbody{flex:1;padding:10px 20px 30px;max-width:480px;width:100%;margin:0 auto}
+.joinf{background:var(--card);border-radius:24px;padding:22px 20px;display:flex;flex-direction:column;gap:12px}
+.joinf input{font-size:20px;min-height:60px;text-align:center;border-radius:16px}
+.joinf button{border-radius:16px}
+.tiles4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 16px}
+.tiles4 span{height:74px;border-radius:20px}
 .center{text-align:center;padding:40px 10px}
 .spin{width:44px;height:44px;border:5px solid var(--line);border-top-color:var(--acc);border-radius:50%;margin:0 auto 16px;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .teamcard{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;text-align:center;gap:8px;overflow:auto}
 .teamcard .you{font-size:20px;opacity:.9}
-.teamcard .tn{font-size:clamp(44px,13vw,80px);font-weight:800;line-height:1.05}
+.teamcard .tn{font-size:clamp(44px,13vw,80px);font-weight:700;line-height:1.05}
 .teamcard ul{list-style:none;padding:0;margin:14px 0;font-size:19px;line-height:1.9}
 .teamcard .chg{background:#ffffff33;color:inherit;margin-top:14px;font-weight:500}
 .banner{position:fixed;top:0;inset-inline:0;background:#e5484d;color:#fff;text-align:center;padding:8px;font-size:15px;z-index:9}
-.err{color:#e5484d;font-weight:700;min-height:1.5em;text-align:center}
+.err{color:#d13f44;font-weight:700;min-height:1.5em;text-align:center}
 /* النقاط */
-.col h3 .sc{display:flex;align-items:center;gap:4px}
-.col h3 .pts{font-size:24px;font-weight:800;min-width:34px;text-align:center}
-.col h3 button{min-height:30px;width:30px;padding:0;border-radius:8px;background:#ffffff33;color:inherit;font-size:18px}
+.col .sc{display:flex;align-items:center;gap:6px;flex:none}
+.col .pts{font-size:clamp(34px,3.6vw,48px);font-weight:700;min-width:44px;text-align:center;line-height:1}
+.col .sc button{min-height:36px;width:36px;padding:0;border-radius:10px;background:#ffffff38;color:inherit;font-size:20px}
 /* الطبقة فوق الشاشة */
-.ov{position:fixed;inset:0;z-index:50;background:#14161b;color:#f4f4f6;display:flex;flex-direction:column;padding:22px 4vw 26px;overflow:auto}
+.ov{position:fixed;inset:0;z-index:50;background:#1a1c2e;color:#f4f4f6;display:flex;flex-direction:column;padding:22px 4vw 26px;overflow:auto}
 .ovtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.ov button{background:#2a2e36;color:#fff}
-.ov button.pri{background:#2b9a66}
+.ov button{background:#2a2d45;color:#fff}
+.ov button.pri{background:#ff6b4a}
 .ov .tag{background:#2a2e36;border-radius:99px;padding:4px 14px;font-size:16px}
-.ovh{font-size:clamp(26px,3vw,42px);font-weight:800;margin:10px 0}
+.ovh{font-size:clamp(26px,3vw,42px);font-weight:700;margin:10px 0}
 .units{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
 .unit{background:#1f232b;border-radius:16px;padding:14px 16px}
 .unit h4{margin:0 0 8px;font-size:19px;display:flex;justify-content:space-between;align-items:center}
 .unit label{display:flex;gap:10px;align-items:center;padding:5px 0;font-size:16px;cursor:pointer}
 .unit input{width:20px;height:20px;min-height:auto}
 .ov select{background:#1f232b;color:#fff;border-color:#3a3f49}
-.qtext{font-size:clamp(28px,4vw,60px);font-weight:800;text-align:center;margin:3vh auto;line-height:1.4;max-width:1300px}
+.qtext{font-size:clamp(28px,4vw,60px);font-weight:700;text-align:center;margin:3vh auto;line-height:1.4;max-width:1300px}
 .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .opt{border-radius:18px;display:flex;align-items:center;gap:16px;padding:18px 22px;font-size:clamp(22px,2.7vw,40px);font-weight:700;color:#fff;min-height:12vh;transition:opacity .3s,transform .3s}
 .opt b{background:#0003;border-radius:12px;min-width:1.6em;text-align:center;flex:none}
 .opt .n{margin-inline-start:auto;font-size:.7em;opacity:.9}
 .opt.dim{opacity:.22}.opt.ok{box-shadow:0 0 0 6px #fff;transform:scale(1.02)}
 .o0{background:#d13f44}.o1{background:#2f5fd0}.o2{background:#c48a00}.o3{background:#1f8a5b}
-.clock{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:800;background:conic-gradient(#2b9a66 var(--p,100%),#2a2e36 0)}
+.clock{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:700;background:conic-gradient(#2b9a66 var(--p,100%),#2a2e36 0)}
 .clock span{background:#14161b;width:74px;height:74px;border-radius:50%;display:grid;place-items:center}
 .clock.low{background:conic-gradient(#e5484d var(--p,100%),#2a2e36 0)}
 .trow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
 .tres{border-radius:14px;padding:10px 16px;font-weight:700;font-size:20px;text-align:center;min-width:150px}
 .tres small{display:block;font-weight:500;font-size:15px;opacity:.9}
 .board2{max-width:900px;width:100%;margin:2vh auto;display:flex;flex-direction:column;gap:12px}
-.brow{display:grid;grid-template-columns:52px minmax(0,1fr) 80px;align-items:center;gap:12px;font-size:clamp(20px,2.4vw,30px);font-weight:800}
+.brow{display:grid;grid-template-columns:52px minmax(0,1fr) 80px;align-items:center;gap:12px;font-size:clamp(20px,2.4vw,30px);font-weight:700}
 .brow .bar{height:52px;border-radius:12px;display:flex;align-items:center;padding:0 16px;min-width:fit-content;transition:width .8s}
 .brow .num{text-align:end}
-.pickname{font-size:clamp(48px,9vw,140px);font-weight:800;text-align:center;margin:auto;line-height:1.1;padding:20px 30px;border-radius:30px}
+.pickname{font-size:clamp(48px,9vw,140px);font-weight:700;text-align:center;margin:auto;line-height:1.1;padding:20px 30px;border-radius:30px}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 /* جوال: المسابقة */
 .sq{display:flex;flex-direction:column;gap:12px;margin-top:6px}
-.sq .qt{font-size:21px;font-weight:800;text-align:center;line-height:1.5}
+.sq .qt{font-size:21px;font-weight:700;text-align:center;line-height:1.5}
 .qbtn{color:#fff;font-size:20px;min-height:64px;border-radius:16px;text-align:start;display:flex;gap:12px;align-items:center}
 .qbtn b{background:#0003;border-radius:10px;min-width:36px;text-align:center}
 .qbtn:disabled{opacity:.35}.qbtn.mine{opacity:1;box-shadow:0 0 0 4px #ffc53d}
-.tstrip{border-radius:14px;padding:8px 14px;display:flex;justify-content:space-between;font-weight:800}
-.verdict{font-size:30px;font-weight:800;text-align:center}
+.tstrip{border-radius:14px;padding:8px 14px;display:flex;justify-content:space-between;font-weight:700}
+.verdict{font-size:30px;font-weight:700;text-align:center}
 @media(max-width:820px){#live{grid-template-columns:minmax(0,1fr)}.qrbox{width:min(100%,70vw)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -140,7 +161,7 @@ header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-conte
 <!-- ============ تجهيز المعلم ============ -->
 <div id="setup" class="wrap hidden">
   <header class="top">
-    <div class="logo">فِرَق الفصل<small>جهّز الفرق، اعرض الباركود، الطلاب يكتبون أسماءهم وأنت توزّعهم</small></div>
+    <div class="brand"><div class="mark" aria-hidden="true">ف</div><div class="logo">فِرَق الفصل<small>جهّز الفرق، اعرض الباركود، الطلاب يكتبون أسماءهم وأنت توزّعهم</small></div></div>
     <div class="row">
       <select id="clsSel" aria-label="اختر الفصل"></select>
       <button id="newCls">+ فصل جديد</button>
@@ -181,29 +202,32 @@ header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-conte
 
 <!-- ============ شاشة العرض ============ -->
 <div id="live" class="hidden">
-  <div class="qrside" id="qrside">
-    <h1 id="lTitle"></h1>
-    <div id="lStatus"></div>
-    <div class="qrbox" id="qr"></div>
-    <div class="link" id="lLink"></div>
-    <div class="count"><span id="lCount">0</span><small> طالب انضم</small></div>
-  </div>
+  <nav class="rail" aria-label="الأدوات">
+    <div class="mark" aria-hidden="true">ف</div>
+    <button id="quizBtn" class="hot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM5 5H3v2a3 3 0 0 0 4 3M19 5h2v2a3 3 0 0 1-4 3"></path></svg><span>مسابقة لغتي</span></button>
+    <button id="pickBtn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg><span>اختيار عشوائي</span></button>
+    <button id="resBtn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><span>النتائج</span></button>
+    <button id="reveal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path></svg><span class="lb">اكشف الفرق</span></button>
+    <button id="fill"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span>وزّع المنتظرين</span></button>
+    <button id="toggleOpen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"></path></svg><span class="lb">إيقاف الانضمام</span></button>
+    <button id="full"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"></path></svg><span>ملء الشاشة</span></button>
+    <button id="back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg><span>التجهيز</span></button>
+  </nav>
   <div class="board" id="board">
-    <div class="bar">
-      <button id="quizBtn" class="pri" style="background:#c48a00">🏆 مسابقة لغتي</button>
-      <button id="pickBtn">🎯 اختيار عشوائي</button>
-      <button id="resBtn">📊 النتائج</button>
-      <button id="reveal" class="pri">👁 اكشف الفرق</button>
-      <button id="fill">🔀 وزّع المنتظرين عشوائياً</button>
-      <button id="toggleOpen">إيقاف الانضمام</button>
-      <button id="full">ملء الشاشة</button>
-      <button id="back">→ رجوع للتجهيز</button>
-    </div>
-    <div class="note" id="net">جارٍ تجهيز الاتصال…</div>
-    <div class="hint hidden" id="hint"></div>
-    <div class="wait" data-team="">
-      <h3><span>بانتظار التوزيع</span><span id="wCount">0</span></h3>
-      <div class="chips" id="waitChips"></div>
+    <div class="top2">
+      <div class="info">
+        <h1 id="lTitle"></h1>
+        <div class="note"><span id="lStatus"></span> · <span id="net">جارٍ تجهيز الاتصال…</span></div>
+        <div class="hint hidden" id="hint"></div>
+        <div class="wait" data-team="">
+          <h3><span>بانتظار التوزيع</span><span id="wCount">0</span></h3>
+          <div class="chips" id="waitChips"></div>
+        </div>
+      </div>
+      <div class="qrside" id="qrside" title="اضغط لتكبير الباركود">
+        <div class="qmeta"><div class="count"><span id="lCount">0</span><small>طالب انضم</small></div><div class="note">اضغط على الباركود لتكبيره</div><div class="link" id="lLink"></div></div>
+        <div class="qrbox" id="qr"></div>
+      </div>
     </div>
     <div class="lcols" id="lcols"></div>
   </div>
@@ -214,7 +238,7 @@ header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-conte
 <!-- ============ جوال الطالب ============ -->
 <div id="stu" class="hidden">
   <div id="sBanner" class="banner hidden">انقطع الاتصال… نحاول مرة أخرى</div>
-  <div class="shead"><div class="cls" id="sCls">فِرَق الفصل</div></div>
+  <div class="shead"><div class="mark" aria-hidden="true">ف</div><div><div class="cls" id="sCls">فِرَق الفصل</div><div class="note" id="sSt">جارٍ الاتصال بشاشة المعلم…</div></div></div>
   <div class="sbody" id="sBody"><div class="center"><div class="spin"></div>جارٍ الاتصال بشاشة المعلم…</div></div>
 </div>
 
@@ -397,14 +421,15 @@ function teacher(){
     $('#lCount').textContent=c.students.length;
     $('#qrside').classList.toggle('closed',!c.open);
     $('#lStatus').textContent = c.open ? 'امسح الباركود بكاميرا الجوال واكتب اسمك' : 'الانضمام متوقف';
-    $('#toggleOpen').textContent = c.open ? 'إيقاف الانضمام' : 'فتح الانضمام';
-    $('#reveal').textContent = !c.hide ? 'الفرق ظاهرة للطلاب' : c.revealed ? '🙈 إخفاء الفرق' : '👁 اكشف الفرق';
+    $('#toggleOpen .lb').textContent = c.open ? 'إيقاف الانضمام' : 'فتح الانضمام';
+    $('#reveal .lb').textContent = !c.hide ? 'الفرق ظاهرة' : c.revealed ? 'إخفاء الفرق' : 'اكشف الفرق';
     $('#reveal').disabled = !c.hide;
     const wait=c.students.filter(s=>s.team==null);
     $('#wCount').textContent=wait.length; $('#fill').disabled=!wait.length;
     $('#waitChips').innerHTML = wait.map(chip).join('') || `<span class="empty">${c.students.length?'كل الطلاب موزّعين ✓':'الطلاب يظهرون هنا أول ما يدخلون'}</span>`;
     $('#lcols').innerHTML = c.teams.map((t,i)=>{ const m=c.students.filter(s=>s.team===i);
-      return `<div class="col" data-team="${i}"><h3 style="background:${PAL[t.c][1]};color:${PAL[t.c][2]}"><span>${esc(t.name)} <small style="opacity:.8;font-weight:500">(${m.length})</small></span><span class="sc"><button data-pt="${i}" data-v="-1" aria-label="أنقص نقطة">−</button><span class="pts">${c.scores[i]||0}</span><button data-pt="${i}" data-v="1" aria-label="زد نقطة">+</button></span></h3><div class="chips">${m.map(chip).join('')||'<span class="empty">اضغط على طالب ثم على هذا الفريق</span>'}</div></div>`; }).join('');
+      return `<div class="col" data-team="${i}" style="background:${PAL[t.c][1]};color:${PAL[t.c][2]}"><div class="th"><span class="tn">${esc(t.name)} <small>(${m.length})</small></span><span class="sc"><button data-pt="${i}" data-v="-1" aria-label="أنقص نقطة">−</button><span class="pts">${c.scores[i]||0}</span><button data-pt="${i}" data-v="1" aria-label="زد نقطة">+</button></span></div><div class="chips">${m.map(chip).join('')||'<span class="empty">اضغط على طالب ثم على هذا الفريق</span>'}</div></div>`; }).join('');
+    $('#lcols').style.gridTemplateColumns=`repeat(${c.teams.length<=4?2:c.teams.length<=6?3:4},minmax(0,1fr))`;
     const sel=c.students.find(s=>s.id===selId);
     $('#board').classList.toggle('target',!!sel);
     $('#hint').classList.toggle('hidden',!sel);
@@ -431,6 +456,7 @@ function teacher(){
   $('#reveal').onclick=()=>{ const c=C(); c.revealed=!c.revealed; save(); sync(); };
   $('#toggleOpen').onclick=()=>{ const c=C(); c.open=!c.open; save(); sync(); };
   $('#fill').onclick=()=>{ const c=C(); const w=c.students.filter(s=>s.team==null).sort(()=>Math.random()-.5); w.forEach(s=>s.team=smallest(c)); selId=null; save(); sync(); };
+  $('#qrside').onclick=()=>$('#live').classList.toggle('bigqr');
   $('#full').onclick=()=>{ try{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); }catch(e){} };
   $('#back').onclick=()=>{ $('#live').classList.add('hidden'); $('#setup').classList.remove('hidden'); loadForm(); };
 
@@ -535,7 +561,7 @@ function teacher(){
     const tie=order.length>1&&order[0].s===order[1].s;
     ov.innerHTML=`<div class="ovtop"><div class="ovh">${fin?'🏆 انتهت المسابقة!':'📊 نتائج الفرق'}</div><div class="row"><button data-a="copy">📋 نسخ النتائج</button><button data-a="reset">تصفير النقاط</button><button data-a="close">✕ إغلاق</button></div></div>
       <div class="board2">${order.map((o,r)=>`<div class="brow"><span>${medal(r,o.s)}</span><div class="bar" style="${teamTag(o.i)};width:${Math.max(14,o.s/max*100)}%">${esc(o.t.name)}</div><span class="num">${o.s}</span></div>`).join('')}</div>
-      ${order[0].s>0?`<p style="text-align:center;font-size:clamp(24px,2.6vw,36px);font-weight:800">${tie?'تعادل في الصدارة! 🤝':'الفائز: '+esc(order[0].t.name)+' 🎉'}</p>`:''}`; }
+      ${order[0].s>0?`<p style="text-align:center;font-size:clamp(24px,2.6vw,36px);font-weight:700">${tie?'تعادل في الصدارة! 🤝':'الفائز: '+esc(order[0].t.name)+' 🎉'}</p>`:''}`; }
   function resultsText(){ const c=C(); const d=new Date().toLocaleDateString('ar-SA');
     return [`نتائج ${c.name} — ${d}`, ...c.teams.map((t,i)=>`${t.name}: ${c.scores[i]||0} نقطة — ${c.students.filter(s=>s.team===i).map(s=>s.name).join('، ')||'—'}`)].join('\n'); }
 
@@ -626,17 +652,17 @@ function student(host){
   }
   function openConn(){ if(!peer||peer.destroyed||!peer.id) return;
     conn=peer.connect(host,{reliable:true,serialization:'json'});
-    conn.on('open',()=>{ ready=true; banner(false); conn.send({t:'hello',sid}); if(pending){ conn.send(pending); } });
+    conn.on('open',()=>{ ready=true; banner(false); const st=$('#sSt'); if(st) st.textContent='متصل بشاشة المعلم ✓'; conn.send({t:'hello',sid}); if(pending){ conn.send(pending); } });
     conn.on('data',m=>{ if(m&&typeof m==='object'){ if(m.t==='err'){ err=String(m.msg||''); pending=null; showErr(); } else { if(m.t==='me'){ pending=null; ls.set('firaq_host',host); } err=''; last=m; if(!(m.t==='join'&&pending)) render(); } } });
     conn.on('close',()=>{ ready=false; banner(true); retry=setTimeout(openConn,1500); });
   }
   const sendM=m=>{ try{ conn&&conn.open&&conn.send(m); }catch(e){} };
   const showErr=()=>{ const e=$('#serr'); if(e) e.textContent=err; const b=$('#sgo'); if(b){ b.disabled=false; b.textContent='دخول'; } };
   function form(){
-    body.innerHTML=`<form class="joinf" id="jf"><label for="nm" style="text-align:center;font-size:22px;font-weight:800">اكتب اسمك</label>
+    body.innerHTML=`<div class="tiles4" aria-hidden="true"><span style="background:#e5484d"></span><span style="background:#3e63dd"></span><span style="background:#2b9a66"></span><span style="background:#ffc53d"></span></div><form class="joinf" id="jf"><label for="nm" style="text-align:center;font-size:24px;font-weight:700">وش اسمك؟</label>
       <input id="nm" maxlength="40" autocomplete="name" placeholder="الاسم الأول واسم العائلة" value="${esc(draft)}">
       <div class="err" id="serr">${esc(err)}</div>
-      <button class="pri big" id="sgo">دخول</button></form>`;
+      <button class="pri big" id="sgo">دخول</button></form><p class="note" style="text-align:center;margin-top:16px">بعد ما تدخل، المعلم يوزّعك على فريق وتشوف لون فريقك هنا</p>`;
     const nm=$('#nm'); nm.oninput=()=>{ draft=nm.value; };
     $('#jf').onsubmit=e=>{ e.preventDefault(); const v=nm.value.trim(); if(v.length<2){ err='اكتب اسمك'; showErr(); return; }
       ls.set('firaq_name',v); const b=$('#sgo'); b.disabled=true; b.textContent= ready?'جارٍ الدخول…':'جارٍ الاتصال بشاشة المعلم…';
@@ -671,17 +697,17 @@ function student(host){
       if(m.vis && m.team && m.quiz){ quizView(m); return; }
       if(m.vis && m.team){ document.body.style.background=m.team.bg; document.body.style.color=m.team.ink;
         body.innerHTML=`<div class="teamcard" style="background:${esc(m.team.bg)};color:${esc(m.team.ink)}">
-          ${m.picked?'<div style="background:#fff;color:#1b1d21;border-radius:16px;padding:10px 20px;font-size:26px;font-weight:800;margin-bottom:10px">🎯 تم اختيارك!</div>':''}
+          ${m.picked?'<div style="background:#fff;color:#1b1d21;border-radius:16px;padding:10px 20px;font-size:26px;font-weight:700;margin-bottom:10px">🎯 تم اختيارك!</div>':''}
           <div class="you">${esc(m.name)}، فريقك هو</div><div class="tn">${esc(m.team.name)}</div>
-          <div class="you" style="font-weight:800;font-size:22px">${m.score} نقطة · المركز ${m.rank} من ${m.nt}${m.fin&&m.rank===1&&m.score>0?' 🏆':''}</div>
+          <div class="you" style="font-weight:700;font-size:22px">${m.score} نقطة · المركز ${m.rank} من ${m.nt}${m.fin&&m.rank===1&&m.score>0?' 🏆':''}</div>
           ${m.mates.length?`<div class="you">زملاؤك في الفريق</div><ul>${m.mates.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}</div>`;
       } else {
-        body.innerHTML=`<div class="center"><div class="spin"></div><div style="font-size:24px;font-weight:800">أهلاً ${esc(m.name)} ✓</div><p>دخلت بنجاح. انتظر حتى يوزّعك المعلم على فريق…</p><button id="chg">عدّل اسمي</button></div>`;
+        body.innerHTML=`<div class="center"><div class="spin"></div><div style="font-size:24px;font-weight:700">أهلاً ${esc(m.name)} ✓</div><p>دخلت بنجاح. انتظر حتى يوزّعك المعلم على فريق…</p><button id="chg">عدّل اسمي</button></div>`;
         $('#chg').onclick=()=>{ draft=m.name; sendM({t:'leave'}); };
       }
       return;
     }
-    if(!m.open){ body.innerHTML='<div class="center"><div style="font-size:22px;font-weight:800">الانضمام متوقف الآن</div><p>انتظر حتى يفتحه المعلم.</p></div>'; return; }
+    if(!m.open){ body.innerHTML='<div class="center"><div style="font-size:22px;font-weight:700">الانضمام متوقف الآن</div><p>انتظر حتى يفتحه المعلم.</p></div>'; return; }
     if(!$('#jf')) form();
   }
   if(!known) form();   // النموذج يظهر فوراً والاتصال يكمل بالخلفية
